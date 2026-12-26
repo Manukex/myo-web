@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Myo — Estudio 3D, Cotizador DTF y Gestión de Talleres</title>
+  <meta name="description" content="Myo convierte tu teléfono en un estudio 3D con 21 prendas y objetos, cotizador milimétrico DTF y sublimación, Orden de Trabajo PDF, CRM y sincronización local para tu equipo." />
+  <meta name="theme-color" content="#162661" />
+  <link rel="icon" type="image/png" href="web/assets/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="web/styles.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  <div class="grain-overlay" aria-hidden="true"></div>
+  <div class="cursor-spotlight" id="cursorSpotlight" aria-hidden="true"></div>
+
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="blueprint-grid"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+  </div>
+
+  <!-- NAVBAR -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" aria-label="Myo Inicio">
+        <img src="web/assets/logo-mark.png" alt="Logo Myo" class="brand-mark" />
+        <img src="web/assets/logo-wordmark.png" alt="Myo" class="brand-wordmark" />
+      </a>
+
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a href="#flujo">Flujo</a>
+        <a href="#funciones">Funciones</a>
+        <a href="#comparativa">Comparativa</a>
+        <a href="#enterprise">Enterprise</a>
+        <a href="#planes">Planes</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#beta" class="btn btn-primary btn-sm btn-magnetic">Acceso Beta</a>
+        <button class="hamburger" id="hamburger" type="button" aria-label="Abrir menú" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#flujo">Flujo</a>
+      <a href="#funciones">Funciones</a>
+      <a href="#comparativa">Comparativa</a>
+      <a href="#enterprise">Enterprise</a>
+      <a href="#planes">Planes</a>
+      <a href="#faq">FAQ</a>
+      <a href="#beta" class="btn btn-primary btn-sm">Solicitar Acceso Beta</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-watermark" aria-hidden="true">MYO</div>
+      <span class="reg-mark reg-tl" aria-hidden="true">⊕ 00.0</span>
+      <span class="reg-mark reg-tr" aria-hidden="true">58CM ⊕</span>
+      <span class="reg-mark reg-bl" aria-hidden="true">⊕ 300DPI</span>
+      <span class="reg-mark reg-br" aria-hidden="true">360° ⊕</span>
+
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="prepress-strip">
+            <span>MYO STUDIO</span><span>·</span><span>PRE-PRENSA & 3D</span><span>·</span><span>ANDROID</span>
+          </div>
+          <div class="eyebrow">
+            <span class="eyebrow-dot"></span>
+            100% Offline · Para Talleres de Estampado
+          </div>
+          <h1>
+            <span class="reveal-line"><span>Diseña en <span class="accent">3D</span>,</span></span>
+            <span class="reveal-line"><span>cotiza al milímetro</span></span>
+            <span class="reveal-line"><span>y dirige tu taller.</span></span>
+          </h1>
+          <p class="hero-sub">
+            Myo reúne en una sola app el estudio 3D multiparte con 21 modelos reales, empaquetado automático de rollo DTF, Orden de Trabajo PDF, CRM y sincronización local por WiFi y QR para todo tu equipo.
+          </p>
+
+          <div class="hero-cta-row">
+            <a href="#beta" class="btn btn-primary btn-magnetic">Unirme a la Beta en Android</a>
+            <button type="button" class="btn btn-ghost btn-magnetic" data-open-pdf>Ver Orden PDF demo</button>
+          </div>
+
+          <div class="hero-metrics">
+            <div class="metric-item">
+              <strong data-count="21">21</strong>
+              <span>Modelos 3D multiparte</span>
+            </div>
+            <div class="metric-item">
+              <strong data-count="4">4</strong>
+              <span>Perfiles de equipo</span>
+            </div>
+            <div class="metric-item">
+              <strong data-count="100" data-suffix="%">100%</strong>
+              <span>Local y offline</span>
+            </div>
+            <div class="metric-item">
+              <strong data-count="10">10</strong>
+              <span>Trabajadores incluidos</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- INTERACTIVE 3D PHONE STUDIO -->
+        <div class="hero-visual">
+          <div class="phone-shell" id="phoneShell">
+            <div class="phone-screen">
+              <div class="phone-topbar">
+                <span class="phone-brand">
+                  <img src="web/assets/logo-mark.png" alt="" />
+                  Myo Studio
+                </span>
+                <span class="live-pill">● En vivo</span>
+              </div>
+
+              <div class="phone-tabs" role="tablist">
+                <button type="button" class="phone-tab active" data-tab="studio">Estudio 3D</button>
+                <button type="button" class="phone-tab" data-tab="dtf">Lienzo DTF</button>
+                <button type="button" class="phone-tab" data-tab="team">Modo Equipo</button>
+              </div>
+
+              <!-- TAB 1: REAL WEBGL 3D STUDIO -->
+              <div class="phone-panel active" data-panel="studio">
+                <div class="studio-controls-top">
+                  <div class="mini-pills">
+                    <button type="button" class="mini-pill active" data-garment="hoodie">Hoodie</button>
+                    <button type="button" class="mini-pill" data-garment="oversized">Oversized</button>
+                    <button type="button" class="mini-pill" data-garment="cap">Gorra</button>
+                    <button type="button" class="mini-pill" data-garment="mug">Taza</button>
+                  </div>
+                </div>
+
+                <div class="garment-stage finish-matte" id="garmentStage">
+                  <span class="drag-hint" id="dragHint">Cargando 3D...</span>
+                  <button type="button" class="rotate-chip" id="rotateBtn">Rotar 360°</button>
+                  <canvas id="myo3dCanvas" aria-label="Visor 3D interactivo de prendas Myo"></canvas>
+                  <div class="svg-fallback" id="svgFallback"></div>
+                  <span class="zone-label" id="activeZoneLabel">Zona: Cuerpo</span>
+                </div>
+
+                <div class="stamp-row">
+                  <span class="stamp-row-label">Demo Myo</span>
+                  <div class="mini-pills">
+                    <button type="button" class="mini-pill active" data-stamp="myo26">MYO '26</button>
+                    <button type="button" class="mini-pill" data-stamp="taller360">360°</button>
+                    <button type="button" class="mini-pill" data-stamp="craftlab">Craft</button>
+                    <button type="button" class="mini-pill" data-stamp="none">Limpio</button>
+                  </div>
+                </div>
+
+                <div class="studio-controls-top">
+                  <div class="mini-pills" id="zonePills"></div>
+                  <div class="mini-pills">
+                    <button type="button" class="mini-pill active" data-finish="matte">Mate</button>
+                    <button type="button" class="mini-pill" data-finish="gloss">Gloss</button>
+                    <button type="button" class="mini-pill" data-finish="metallic">Metál.</button>
+                  </div>
+                </div>
+
+                <div class="swatch-row">
+                  <span style="font-size:0.72rem;font-weight:700;color:var(--cream-dim);">Color de zona</span>
+                  <div class="swatches">
+                    <button type="button" class="swatch active" data-swatch="#162661" style="background:#162661" aria-label="Azul Myo"></button>
+                    <button type="button" class="swatch" data-swatch="#F1E4D1" style="background:#F1E4D1" aria-label="Crema"></button>
+                    <button type="button" class="swatch" data-swatch="#1E293B" style="background:#1E293B" aria-label="Negro"></button>
+                    <button type="button" class="swatch" data-swatch="#3F6212" style="background:#3F6212" aria-label="Olivo"></button>
+                    <button type="button" class="swatch" data-swatch="#B91C1C" style="background:#B91C1C" aria-label="Vinotinto"></button>
+                    <button type="button" class="swatch" data-swatch="#0369A1" style="background:#0369A1" aria-label="Petróleo"></button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- TAB 2: DTF ROLL -->
+              <div class="phone-panel" data-panel="dtf">
+                <div class="studio-controls-top">
+                  <span style="font-size:0.76rem;font-weight:700;">Empaquetado 58 cm</span>
+                  <div class="mini-pills">
+                    <button type="button" class="mini-pill active" data-roll="auto">Auto Skyline</button>
+                    <button type="button" class="mini-pill" data-roll="manual">Manual</button>
+                  </div>
+                </div>
+
+                <div class="roll-preview">
+                  <div class="roll-header">
+                    <span>ROLLO DTF · 58 CM</span>
+                    <span>SEP. 0.5 CM</span>
+                  </div>
+                  <div class="roll-canvas" id="rollPieces"></div>
+                </div>
+
+                <div class="roll-stats">
+                  <div class="roll-stat">
+                    <strong id="rollHeight">37.5 cm</strong>
+                    <span>Alto usado</span>
+                  </div>
+                  <div class="roll-stat">
+                    <strong id="rollMeters">0.50 m</strong>
+                    <span>A cobrar</span>
+                  </div>
+                  <div class="roll-stat">
+                    <strong id="rollEff">91%</strong>
+                    <span>Aprovech.</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- TAB 3: WORKER MODE -->
+              <div class="phone-panel" data-panel="team">
+                <div class="studio-controls-top">
+                  <span style="font-size:0.76rem;font-weight:700;">Vista Diseñador / Taller</span>
+                  <span class="live-pill">WiFi LAN</span>
+                </div>
+
+                <div class="ticket-card" id="ticketCardDemo">
+                  <div class="ticket-top">
+                    <div>
+                      <div class="ticket-title">20 Hoodies Club Norte</div>
+                      <div class="ticket-meta">Entrega: Vie 28 · DTF Textil</div>
+                    </div>
+                    <span class="stage-badge" id="ticketStageBadge">Por producir</span>
+                  </div>
+                  <div class="ticket-chips">
+                    <span class="ticket-chip">S:4</span>
+                    <span class="ticket-chip">M:8</span>
+                    <span class="ticket-chip">L:6</span>
+                    <span class="ticket-chip">XL:2</span>
+                  </div>
+                  <button type="button" class="btn btn-navy btn-sm" style="width:100%;" id="ticketStageBtn">
+                    Empezar producción
+                  </button>
+                </div>
+
+                <div class="bank-mini">
+                  <div class="bank-mini-title">Banco Compartido del Jefe (3 artes)</div>
+                  <div class="bank-thumbs">
+                    <div class="bank-thumb">Logo Frente<br><span style="color:var(--sky);">22×18 cm</span></div>
+                    <div class="bank-thumb">Espalda Pro<br><span style="color:var(--sky);">28×34 cm</span></div>
+                    <div class="bank-thumb">Manga Der.<br><span style="color:var(--sky);">8×8 cm</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MARQUEE -->
+    <div class="marquee-wrap" aria-hidden="true">
+      <div class="marquee-track">
+        <span class="marquee-item"><span class="marquee-dot"></span>21 Modelos 3D Segmentados</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Perchero Circular 360°</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Nesting DTF Skyline Automático</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Orden de Trabajo PDF + Hoja DTF</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Escudo de Divisas FX</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Auto-Sync WiFi & PC Hub</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Banco de Diseños Compartido</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Respaldo Firmado SHA-256</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>21 Modelos 3D Segmentados</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Perchero Circular 360°</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Nesting DTF Skyline Automático</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Orden de Trabajo PDF + Hoja DTF</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Escudo de Divisas FX</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Auto-Sync WiFi & PC Hub</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Banco de Diseños Compartido</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Respaldo Firmado SHA-256</span>
+      </div>
+    </div>
+
+    <!-- 4-STEP INTERACTIVE WORKFLOW -->
+    <section class="section" id="flujo">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-kicker">Flujo en 4 pasos</span>
+          <h2>Del diseño a la entrega sin perder un centímetro</h2>
+          <p>Cada paso se conecta con el siguiente para que cotizar, estampar y entregar sea un proceso repetible en segundos.</p>
+        </div>
+
+        <div class="workflow-grid reveal">
+          <div class="workflow-steps">
+            <button type="button" class="wf-step active">
+              <span class="wf-num">PASO 01</span>
+              <h3>Carga y prepara tus artes</h3>
+              <p>PNG, JPG o SVG con medidas reales en cm, recorte, croma y vectorizado en pantalla completa.</p>
+            </button>
+            <button type="button" class="wf-step">
+              <span class="wf-num">PASO 02</span>
+              <h3>Ubica en el Estudio 3D</h3>
+              <p>Colorea cada costura, ajusta acabados PBR y revisa la prenda en 360° o en el perchero multiprenda.</p>
+            </button>
+            <button type="button" class="wf-step">
+              <span class="wf-num">PASO 03</span>
+              <h3>Empaqueta tu rollo DTF</h3>
+              <p>Algoritmo Skyline automático o acomodo manual en 58/60 cm con cálculo exacto de metros.</p>
+            </button>
+            <button type="button" class="wf-step">
+              <span class="wf-num">PASO 04</span>
+              <h3>Emite PDF y sincroniza al equipo</h3>
+              <p>Cotización para el cliente, Orden de Trabajo PDF interna y envío en vivo por WiFi al taller.</p>
+            </button>
+          </div>
+
+          <div class="workflow-stage">
+            <div class="wf-panel active">
+              <div class="wf-mock-card">
+                <strong style="font-family:var(--font-display);">Paso 1 · Recursos gráficos</strong>
+                <div class="wf-row"><span>Logo_Pecho.png</span><span class="mono">22 × 18 cm · 300 DPI</span></div>
+                <div class="wf-row"><span>Espalda_Pro.svg</span><span class="mono">28 × 34 cm · Vector</span></div>
+                <div class="wf-row"><span>Manga_Der.png</span><span class="mono">8 × 8 cm · Croma OK</span></div>
+              </div>
+            </div>
+            <div class="wf-panel">
+              <div class="wf-mock-card">
+                <strong style="font-family:var(--font-display);">Paso 2 · Segmentación 3D real</strong>
+                <div class="wf-row"><span>Modelo activo</span><span class="mono">hoodie.glb</span></div>
+                <div class="wf-row"><span>Zonas pintables</span><span class="mono">7 sub-mallas</span></div>
+                <div class="wf-row"><span>Acabado PBR</span><span class="mono">Mate / Gloss / Metál.</span></div>
+              </div>
+            </div>
+            <div class="wf-panel">
+              <div class="wf-mock-card">
+                <strong style="font-family:var(--font-display);">Paso 3 · Rollo DTF 58 cm</strong>
+                <div class="wf-row"><span>Modo Skyline</span><span class="mono" style="color:#047857;">91% aprovechamiento</span></div>
+                <div class="wf-row"><span>Alto utilizado</span><span class="mono">37.5 cm</span></div>
+                <div class="wf-row"><span>Escudo FX</span><span class="mono">USD / EUR / Bs</span></div>
+              </div>
+            </div>
+            <div class="wf-panel">
+              <div class="wf-mock-card">
+                <strong style="font-family:var(--font-display);">Paso 4 · Orden & WiFi LAN</strong>
+                <div class="wf-row"><span>Orden de Trabajo PDF</span><span class="mono">Hoja DTF + QC</span></div>
+                <div class="wf-row"><span>WhatsApp Cliente</span><span class="mono" style="color:#047857;">Listo en 1 toque</span></div>
+                <div class="wf-row"><span>Equipo sincronizado</span><span class="mono">● En vivo</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BENTO FEATURES -->
+    <section class="section" id="funciones">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-kicker">Ecosistema Completo</span>
+          <h2>Todo tu taller en una sola app</h2>
+          <p>Desde el primer boceto en 3D hasta el control de nómina, merma y entregas por WhatsApp. Sin servidores en la nube ni suscripciones por empleado.</p>
+        </div>
+
+        <div class="bento-grid">
+          <article class="bento-card glow-card featured reveal">
+            <div class="bento-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+            </div>
+            <h3>Estudio 3D Geodésico con 21 modelos</h3>
+            <p>Colorea cada parte por separado (cuerpo, mangas, cuello, capucha, bolsillo, puños, cierre, asa o visera) con acabados PBR mate, gloss y metálico. Muestra varias prendas reales juntas en el perchero circular 360°.</p>
+            <div class="chip-list">
+              <span class="chip">Hoodie & Chaqueta</span>
+              <span class="chip">Oversized & Polo</span>
+              <span class="chip">Hombre & Mujer</span>
+              <span class="chip">Gorra · Taza · Botella</span>
+              <span class="chip">Tote Bag · Case</span>
+            </div>
+          </article>
+
+          <article class="bento-card glow-card reveal" data-delay="1">
+            <div class="bento-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M9 21V9"/></svg>
+            </div>
+            <h3>Cotizador & Rollo DTF Skyline</h3>
+            <p>Calcula metros exactos en rollo de 58/60 cm, hojas de sublimación, márgenes reales y protección cambiaria (Escudo FX) para USD, EUR y Bs.</p>
+            <div class="chip-list">
+              <span class="chip">Auto & Manual</span>
+              <span class="chip">Escudo FX</span>
+            </div>
+          </article>
+
+          <article class="bento-card glow-card wide reveal" data-delay="1">
+            <div class="bento-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>
+            </div>
+            <h3>Orden de Trabajo PDF (gratis para todos)</h3>
+            <p>Hoja técnica interna lista para imprimir o enviar al taller: vistas 3D frente/espalda, medidas exactas en cm, técnica, tallas/colores, checklist QC y hoja DTF integrada.</p>
+            <div class="chip-list">
+              <span class="chip emerald">Incluida en Starter</span>
+              <button type="button" class="chip" style="cursor:pointer;" data-open-pdf>Ver ejemplo ↗</button>
+            </div>
+          </article>
+
+          <article class="bento-card glow-card wide reveal" data-delay="2">
+            <div class="bento-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            </div>
+            <h3>CRM, Agenda por Etapas & WhatsApp</h3>
+            <p>Lleva clientes frecuentes con etiquetas y saldos, mueve pedidos por etapa y envía avisos prearmados por WhatsApp en un toque.</p>
+            <div class="chip-list">
+              <span class="chip">Semáforo de deuda</span>
+              <span class="chip">WhatsApp 1 toque</span>
+              <span class="chip">Lista de compras</span>
+            </div>
+          </article>
+
+          <article class="bento-card glow-card wide reveal" data-delay="2">
+            <div class="bento-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <h3>Auditoría Real & Respaldo SHA-256</h3>
+            <p>Cruza ventas contra insumos, nómina y merma para conocer tu ganancia neta real. Exporta e importa tu taller completo en un archivo firmado.</p>
+            <div class="chip-list">
+              <span class="chip">Balance Neto Real</span>
+              <span class="chip">Backup portable</span>
+            </div>
+          </article>
+
+          <article class="bento-card glow-card wide reveal" data-delay="3">
+            <div class="bento-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
+            </div>
+            <h3>Comparador 3D & Myo Racha</h3>
+            <p>Compara dos prendas 3D lado a lado en horizontal para decidir con tus clientes, y mantén la constancia diaria del taller con escudos y 50 logros.</p>
+            <div class="chip-list">
+              <span class="chip">Vista dual horizontal</span>
+              <span class="chip">50 logros</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SIN MYO VS CON MYO -->
+    <section class="section" id="comparativa">
+      <div class="container">
+        <div class="section-head center reveal">
+          <span class="section-kicker">Antes y después</span>
+          <h2>¿Por qué los talleres cambian a Myo?</h2>
+        </div>
+
+        <div class="compare-grid reveal">
+          <div class="compare-card bad">
+            <span class="compare-badge">Sin Myo</span>
+            <h3>El caos de todos los días</h3>
+            <ul class="compare-list">
+              <li>Cotizar "a ojo" en notas de voz y regalar metros de DTF.</li>
+              <li>Prendas y colores perdidos en chats viejos de WhatsApp.</li>
+              <li>Empleados viendo precios, costos o pedidos que no les tocan.</li>
+              <li>Fin de mes sin saber si el taller realmente dejó ganancia.</li>
+            </ul>
+          </div>
+
+          <div class="compare-card good">
+            <span class="compare-badge">Con Myo</span>
+            <h3>Control total en 30 segundos</h3>
+            <ul class="compare-list">
+              <li>Rollo DTF optimizado al milímetro con Escudo FX integrado.</li>
+              <li>Estudio 3D real de 21 modelos con Orden de Trabajo PDF lista.</li>
+              <li>Equipo conectado por WiFi local con permisos por puesto y PIN.</li>
+              <li>Balance neto real cruzando ventas, insumos, nómina y merma.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="compare-cta reveal">
+          <button type="button" class="btn btn-primary btn-magnetic" data-open-pdf>
+            Inspeccionar Orden de Trabajo PDF interactiva
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE SIMULATOR -->
+    <section class="section" id="simulador">
+      <div class="container">
+        <div class="section-head center reveal">
+          <span class="section-kicker">Pruébalo aquí</span>
+          <h2>Simulador rápido de margen</h2>
+          <p>Ajusta cantidades, técnica y costo de prenda para estimar tu ganancia neta al instante, tal como lo hace Myo en tu teléfono.</p>
+        </div>
+
+        <div class="sim-card reveal">
+          <div class="sim-controls">
+            <div class="sim-group">
+              <label>Técnica de estampado</label>
+              <div class="seg-toggle">
+                <button type="button" class="seg-btn active" data-tech="dtf">DTF Textil</button>
+                <button type="button" class="seg-btn" data-tech="sublimation">Sublimación</button>
+              </div>
+            </div>
+
+            <div class="sim-group">
+              <label for="simQty">Cantidad de prendas <strong id="simQtyVal">20 prendas</strong></label>
+              <input type="range" id="simQty" class="sim-range" min="5" max="100" step="1" value="20" />
+            </div>
+
+            <div class="sim-group">
+              <label for="simCost">Costo prenda en blanco <strong id="simCostVal">$6.00</strong></label>
+              <input type="range" id="simCost" class="sim-range" min="3" max="18" step="0.5" value="6" />
+            </div>
+
+            <div class="sim-group">
+              <label for="simMargin">Margen de ganancia <strong id="simMarginVal">50%</strong></label>
+              <input type="range" id="simMargin" class="sim-range" min="30" max="120" step="5" value="50" />
+            </div>
+          </div>
+
+          <div class="sim-output">
+            <div>
+              <div class="sim-profit-label">Ganancia neta estimada</div>
+              <div class="sim-profit-val" id="simProfit">$95.00</div>
+            </div>
+
+            <div class="sim-breakdown">
+              <div class="sim-stat">
+                <span id="simRollLabel">Rollo DTF est.</span>
+                <strong id="simRollVal">5.0 m</strong>
+              </div>
+              <div class="sim-stat">
+                <span>Inversión total</span>
+                <strong id="simInvest">$190.00</strong>
+              </div>
+              <div class="sim-stat">
+                <span>Precio unitario</span>
+                <strong id="simUnit">$14.25</strong>
+              </div>
+              <div class="sim-stat">
+                <span>Total al cliente</span>
+                <strong id="simTotal">$285.00</strong>
+              </div>
+            </div>
+
+            <p class="sim-note">Estimación referencial ($14/m DTF · $1.65/hoja sublimación). Dentro de Myo personalizas tus precios reales, tallas exactas y tasas USD/EUR/Bs.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ENTERPRISE & LOCAL SYNC (CREAM SECTION) -->
+    <section class="section section-cream" id="enterprise">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-kicker">Myo Enterprise</span>
+          <h2>Un equipo sincronizado sin depender de la nube</h2>
+          <p>Con una sola suscripción Enterprise, hasta 10 trabajadores se conectan por WiFi local o PC Hub y heredan las herramientas autorizadas de su rol, sin pagar cuentas individuales.</p>
+        </div>
+
+        <div class="enterprise-grid">
+          <div class="arch-card reveal">
+            <svg viewBox="0 0 460 300" role="img" aria-label="Diagrama de sincronización local WiFi y PC Hub">
+              <line x1="230" y1="74" x2="90" y2="195" stroke="#7dd3fc" stroke-width="2.5" class="pulse-line" />
+              <line x1="230" y1="74" x2="185" y2="210" stroke="#10b981" stroke-width="2.5" class="pulse-line" />
+              <line x1="230" y1="74" x2="275" y2="210" stroke="#fbbf24" stroke-width="2.5" class="pulse-line" />
+              <line x1="230" y1="74" x2="370" y2="195" stroke="#c4b5fd" stroke-width="2.5" class="pulse-line" />
+
+              <rect x="115" y="20" width="230" height="68" rx="16" fill="#F1E4D1" />
+              <text x="230" y="49" text-anchor="middle" fill="#162661" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="700">Jefe / PC Hub Local</text>
+              <text x="230" y="68" text-anchor="middle" fill="#475569" font-family="JetBrains Mono, monospace" font-size="10">WiFi LAN · QR · .myosync</text>
+
+              <rect x="164" y="114" width="132" height="28" rx="14" fill="#09112e" stroke="#10b981" stroke-width="1.5" />
+              <text x="230" y="132" text-anchor="middle" fill="#6ee7b7" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700">SHA-256 · PRIVADO</text>
+
+              <rect x="26" y="192" width="100" height="72" rx="14" fill="#1f337d" stroke="#7dd3fc" stroke-width="1.5" />
+              <text x="76" y="222" text-anchor="middle" fill="#F1E4D1" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="700">Taller</text>
+              <text x="76" y="241" text-anchor="middle" fill="#bae6fd" font-family="Plus Jakarta Sans, sans-serif" font-size="9">Etapas y merma</text>
+
+              <rect x="134" y="208" width="96" height="72" rx="14" fill="#1f337d" stroke="#10b981" stroke-width="1.5" />
+              <text x="182" y="238" text-anchor="middle" fill="#F1E4D1" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="700">Diseñador</text>
+              <text x="182" y="257" text-anchor="middle" fill="#6ee7b7" font-family="Plus Jakarta Sans, sans-serif" font-size="9">Banco + 3D</text>
+
+              <rect x="238" y="208" width="96" height="72" rx="14" fill="#1f337d" stroke="#fbbf24" stroke-width="1.5" />
+              <text x="286" y="238" text-anchor="middle" fill="#F1E4D1" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="700">Delivery</text>
+              <text x="286" y="257" text-anchor="middle" fill="#fde68a" font-family="Plus Jakarta Sans, sans-serif" font-size="9">Ruta y cobro</text>
+
+              <rect x="342" y="192" width="94" height="72" rx="14" fill="#1f337d" stroke="#c4b5fd" stroke-width="1.5" />
+              <text x="389" y="222" text-anchor="middle" fill="#F1E4D1" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="700">Encargado</text>
+              <text x="389" y="241" text-anchor="middle" fill="#ddd6fe" font-family="Plus Jakarta Sans, sans-serif" font-size="9">Cola y mostrador</text>
+            </svg>
+          </div>
+
+          <div class="ent-features reveal">
+            <div class="ent-item">
+              <div class="ent-badge">01</div>
+              <div>
+                <h4>Banco de Diseños Compartido</h4>
+                <p>Sube artes PNG/JPG desde el teléfono del jefe y compártelos por WiFi, PC Hub o <span class="mono">.myosync</span> con los roles que autorices.</p>
+              </div>
+            </div>
+            <div class="ent-item">
+              <div class="ent-badge">02</div>
+              <div>
+                <h4>Acceso heredado para todo el equipo</h4>
+                <p>Tus trabajadores no pagan suscripción individual: el plan del jefe desbloquea sus herramientas permitidas dentro de su perfil.</p>
+              </div>
+            </div>
+            <div class="ent-item">
+              <div class="ent-badge">03</div>
+              <div>
+                <h4>Privacidad estricta y PIN de salida</h4>
+                <p>Cada paquete elimina costos internos, márgenes, sueldos, vales y cédulas antes de salir del teléfono del jefe.</p>
+              </div>
+            </div>
+            <div class="ent-item">
+              <div class="ent-badge">04</div>
+              <div>
+                <h4>Carnet, Vales y Nómina real</h4>
+                <p>Ficha tipo carnet con foto, hoja de pendientes tipo cuaderno, control de adelantos y cálculo de balance neto real en Auditoría.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRICING -->
+    <section class="section" id="planes">
+      <div class="container">
+        <div class="section-head center reveal">
+          <span class="section-kicker">Planes transparentes</span>
+          <h2>Empieza gratis, escala con tu taller</h2>
+          <p>Paga solo por lo que necesita tu negocio. El plan Enterprise incluye a todo tu equipo conectado sin costos ocultos por asiento.</p>
+          <div class="billing-switch">
+            <div class="seg-toggle">
+              <button type="button" class="seg-btn" data-billing="monthly">Mensual</button>
+              <button type="button" class="seg-btn active" data-billing="annual">Anual <span class="save-tag">-30%</span></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="pricing-grid">
+          <div class="price-card reveal">
+            <div>
+              <span class="plan-tag">Starter</span>
+              <h3>Gratuito</h3>
+              <div class="price-amount">$0<span>/siempre</span></div>
+              <div class="price-saving"></div>
+              <ul class="plan-list">
+                <li>Cotizador DTF y Sublimación</li>
+                <li>Prendas 3D básicas y colores</li>
+                <li>Orden de Trabajo PDF completa</li>
+                <li>Hasta 4 diseños y 5 und./talla</li>
+              </ul>
+            </div>
+            <a href="#beta" class="btn btn-ghost btn-sm">Probar gratis</a>
+          </div>
+
+          <div class="price-card pro reveal" data-delay="1">
+            <div>
+              <span class="plan-tag">Myo PRO</span>
+              <h3>Creador</h3>
+              <div class="price-amount"><span class="val" style="font-size:inherit;color:inherit;font-weight:700;" data-monthly="$3.99" data-annual="$34.99">$34.99</span><span data-period>/año</span></div>
+              <div class="price-saving" data-save-annual="Ahorras $12.89 (3 meses gratis)">Ahorras $12.89 (3 meses gratis)</div>
+              <ul class="plan-list">
+                <li>Cantidades y diseños ilimitados</li>
+                <li>Los 21 modelos 3D + POP</li>
+                <li>Acabados PBR, luces y fondos HD</li>
+                <li>Marca blanca PDF, Agenda y Backup</li>
+              </ul>
+            </div>
+            <a href="#beta" class="btn btn-ghost btn-sm">Elegir PRO</a>
+          </div>
+
+          <div class="price-card studio reveal" data-delay="2">
+            <div>
+              <span class="plan-tag">Myo STUDIO</span>
+              <h3>Pre-prensa</h3>
+              <div class="price-amount"><span class="val" style="font-size:inherit;color:inherit;font-weight:700;" data-monthly="$8.99" data-annual="$79.99">$79.99</span><span data-period>/año</span></div>
+              <div class="price-saving" data-save-annual="Ahorras $27.89 (3 meses gratis)">Ahorras $27.89 (3 meses gratis)</div>
+              <ul class="plan-list">
+                <li>Todo lo incluido en PRO</li>
+                <li>Nesting manual libre de DTF</li>
+                <li>Catálogos PDF para clientes</li>
+                <li>Auditoría financiera y Escudo FX</li>
+              </ul>
+            </div>
+            <a href="#beta" class="btn btn-ghost btn-sm">Elegir STUDIO</a>
+          </div>
+
+          <div class="price-card enterprise reveal" data-delay="3">
+            <div>
+              <span class="plan-tag">Myo ENTERPRISE</span>
+              <h3>Equipo</h3>
+              <div class="price-amount"><span class="val" style="font-size:inherit;color:inherit;font-weight:700;" data-monthly="$29.99" data-annual="$249.99">$249.99</span><span data-period>/año</span></div>
+              <div class="price-saving" data-save-annual="Ahorras $109.89 (3+ meses gratis)">Ahorras $109.89 (3+ meses gratis)</div>
+              <ul class="plan-list">
+                <li>Todo lo incluido en PRO y STUDIO</li>
+                <li>Hasta 10 trabajadores sin pago extra</li>
+                <li>Banco de Diseños Compartido</li>
+                <li>Auto-Sync WiFi, PC Hub y Nómina</li>
+              </ul>
+            </div>
+            <a href="#beta" class="btn btn-emerald btn-sm">Elegir ENTERPRISE</a>
+          </div>
+        </div>
+
+        <div class="expansion-bar reveal">
+          <p>
+            <strong>¿Tienes más de 10 trabajadores?</strong> Ampliamos tu cupo Enterprise a la medida de tu taller. Escríbenos a <span class="mono" data-email-text>manuelmdesing@gmail.com</span>.
+          </p>
+          <div class="expansion-actions">
+            <a class="btn btn-emerald btn-sm" data-mailto="enterprise" href="#">Solicitar ampliación</a>
+            <button type="button" class="btn btn-ghost btn-sm" data-copy-email>Copiar correo</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-head center reveal">
+          <span class="section-kicker">Preguntas frecuentes</span>
+          <h2>Todo claro antes de empezar</h2>
+        </div>
+
+        <div class="faq-list reveal">
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span>¿Necesito internet para usar Myo en mi taller?</span>
+              <span class="faq-plus">+</span>
+            </button>
+            <div class="faq-a">No. Todo el cotizador, el estudio 3D, los PDFs, el CRM y el respaldo local funcionan 100% offline. La sincronización de equipo trabaja sobre tu red WiFi local o mediante archivos <span class="mono">.myosync</span>.</div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span>¿Cada trabajador tiene que pagar su propia suscripción?</span>
+              <span class="faq-plus">+</span>
+            </button>
+            <div class="faq-a">No. Con <strong>Myo Enterprise</strong> solo paga el dueño del taller. Hasta 10 trabajadores vinculados heredan automáticamente las herramientas permitidas de su perfil.</div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span>¿Mis empleados pueden ver costos, márgenes o sueldos de otros?</span>
+              <span class="faq-plus">+</span>
+            </button>
+            <div class="faq-a">Nunca. Antes de enviar cada paquete firmado con SHA-256, Myo elimina costos internos, ganancias, nómina, vales y cédulas. Cada perfil recibe solo lo que necesita para trabajar.</div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span>¿Qué formatos de diseño soporta el estudio?</span>
+              <span class="faq-plus">+</span>
+            </button>
+            <div class="faq-a">PNG, JPG, WEBP y archivos vectoriales SVG con trazados nítidos, además de herramientas de recorte, medidas exactas en cm, croma y calco vectorial.</div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span>¿Puedo pasar mis datos a otro teléfono sin perder nada?</span>
+              <span class="faq-plus">+</span>
+            </button>
+            <div class="faq-a">Sí. El respaldo exportable genera un archivo firmado SHA-256 que incluye configuraciones, cotizaciones, diseños locales, stock, notas, racha, clientes, equipo y Banco Compartido.</div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span>¿Cómo solicito más de 10 trabajadores en Enterprise?</span>
+              <span class="faq-plus">+</span>
+            </button>
+            <div class="faq-a">Usa el botón <strong>Solicitar ampliación</strong> en la sección de planes o escríbenos directamente a <span class="mono" data-email-text>manuelmdesing@gmail.com</span> con el nombre de tu taller y el tamaño de tu equipo.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section class="section" id="beta">
+      <div class="container">
+        <div class="cta-banner reveal">
+          <h2>Lleva tu taller al siguiente nivel</h2>
+          <p>Estamos abriendo cupos para la prueba cerrada en Google Play Store. Únete ahora y ayúdanos a pulir la próxima gran herramienta para talleres de estampado.</p>
+          <div class="cta-buttons">
+            <a class="btn btn-navy btn-magnetic" data-mailto="beta" href="#">Solicitar acceso a la Beta</a>
+            <button type="button" class="btn btn-ghost btn-magnetic" style="color:var(--navy);border-color:rgba(22,38,97,0.28);" data-copy-email>
+              Copiar correo de contacto
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="brand">
+        <img src="web/assets/logo-mark.png" alt="Logo Myo" class="brand-mark" style="width:32px;height:32px;" />
+        <span>© 2026 Myo · Manuel Matos</span>
+      </div>
+
+      <div class="footer-links">
+        <a href="privacy_policy.html">Política de Privacidad</a>
+        <a href="terms_of_service.html">Términos y Condiciones</a>
+        <a data-mailto="contact" href="#">Contacto (<span data-email-text>manuelmdesing@gmail.com</span>)</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ORDEN DE TRABAJO PDF INTERACTIVE MODAL -->
+  <div class="pdf-modal" id="pdfModal" role="dialog" aria-modal="true" aria-labelledby="pdfModalTitle">
+    <div class="pdf-sheet">
+      <div class="pdf-head">
+        <div>
+          <h3 class="pdf-title" id="pdfModalTitle">MYO · ORDEN DE TRABAJO #OT-2026-084</h3>
+          <div class="pdf-sub">Cliente: Club Norte · Técnica: DTF Textil · SIN COSTOS INTERNOS</div>
+        </div>
+        <button type="button" class="pdf-close" id="pdfClose" aria-label="Cerrar">×</button>
+      </div>
+
+      <table class="pdf-table">
+        <thead>
+          <tr><th>Prenda</th><th>Color</th><th>S</th><th>M</th><th>L</th><th>XL</th><th>Total</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Hoodie 3D</td><td>Azul Myo / Crema</td><td>4</td><td>8</td><td>6</td><td>2</td><td><strong>20</strong></td></tr>
+        </tbody>
+      </table>
+
+      <table class="pdf-table">
+        <thead>
+          <tr><th>Ubicación</th><th>Arte</th><th>Medida exacta</th><th>Notas</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Frente</td><td>MYO '26 Edition</td><td class="mono">22.0 × 18.0 cm</td><td>Centrado a 8 cm cuello</td></tr>
+          <tr><td>Espalda</td><td>Taller 360°</td><td class="mono">28.0 × 34.0 cm</td><td>Planchar 160°C · 15s</td></tr>
+        </tbody>
+      </table>
+
+      <div style="font-weight:800;font-size:0.84rem;color:var(--navy);margin-top:14px;">Control de Calidad (QC) — haz clic para probar:</div>
+      <div class="pdf-qc">
+        <label class="qc-item"><input type="checkbox" checked /> Colores y tallas verificadas</label>
+        <label class="qc-item"><input type="checkbox" /> Medidas en cm confirmadas</label>
+        <label class="qc-item"><input type="checkbox" /> Curado y prueba de lavado OK</label>
+        <label class="qc-item"><input type="checkbox" /> Empaque y etiqueta listos</label>
+      </div>
+      <div class="qc-status" id="qcStatus">1/4 QC verificado</div>
+    </div>
+  </div>
+
+  <button type="button" class="back-to-top" id="backToTop" aria-label="Volver arriba">↑</button>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="web/studio3d.js"></script>
+  <script src="web/app.js"></script>
+</body>
+</html>
