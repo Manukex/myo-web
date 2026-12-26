@@ -253,10 +253,28 @@ function initRevealAndCounters() {
   document.querySelectorAll('[data-count]').forEach((c) => cio.observe(c));
 }
 
+/* ---------- 8. 21-Model 3D Catalog Filter ---------- */
+function initCatalogFilter() {
+  const btns = document.querySelectorAll('[data-cat-filter]');
+  const cards = document.querySelectorAll('.model-card');
+  if (!btns.length || !cards.length) return;
+  btns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const f = btn.dataset.catFilter;
+      btns.forEach((b) => b.classList.toggle('active', b === btn));
+      cards.forEach((card) => {
+        const show = f === 'all' || card.dataset.tier === f || card.dataset.group === f;
+        card.classList.toggle('hidden', !show);
+      });
+    });
+  });
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   hydrateContacts();
   initScrollChrome();
   initHeroShowcase();
+  initCatalogFilter();
   initPricing();
   initFaq();
   initMotionEffects();
