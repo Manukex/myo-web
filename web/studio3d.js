@@ -77,7 +77,7 @@ function createDemoStampTexture(id) {
     ctx.fillText("'26 EDITION", 256, 294);
     ctx.fillStyle = 'rgba(241, 228, 209, 0.85)';
     ctx.font = '700 22px "JetBrains Mono", monospace';
-    ctx.fillText('STUDIO · DEMO 3D', 256, 358);
+    ctx.fillText('MYO STUDIO', 256, 358);
   } else if (id === 'taller360') {
     ctx.beginPath();
     ctx.arc(256, 256, 178, 0, Math.PI * 2);
@@ -102,7 +102,7 @@ function createDemoStampTexture(id) {
     ctx.fillText('360°', 256, 304);
     ctx.fillStyle = 'rgba(241, 228, 209, 0.9)';
     ctx.font = '700 20px "JetBrains Mono", monospace';
-    ctx.fillText('DTF · PRO · MYO DEMO', 256, 356);
+    ctx.fillText('COLECCIÓN MYO', 256, 356);
   } else if (id === 'craftlab') {
     ctx.fillStyle = 'rgba(9, 17, 46, 0.82)';
     ctx.beginPath();
@@ -128,10 +128,10 @@ function createDemoStampTexture(id) {
     ctx.fillText('CRAFT LAB', 256, 260);
     ctx.fillStyle = '#FBBF24';
     ctx.font = '700 24px "JetBrains Mono", monospace';
-    ctx.fillText('21 MODELS · 300 DPI', 256, 308);
+    ctx.fillText('21 PRENDAS Y OBJETOS', 256, 308);
     ctx.fillStyle = 'rgba(241, 228, 209, 0.72)';
     ctx.font = '700 18px "JetBrains Mono", monospace';
-    ctx.fillText('MYO DEMO', 256, 348);
+    ctx.fillText('MYO STUDIO', 256, 348);
   }
 
   const tex = new THREE.CanvasTexture(canvas);
@@ -248,8 +248,10 @@ class MyoWeb3DEngine {
   resize() {
     if (!this.renderer || !this.camera || !this.canvas) return;
     const parent = this.canvas.parentElement;
-    const w = Math.max(1, parent ? parent.clientWidth : this.canvas.clientWidth || 320);
-    const h = Math.max(1, parent ? parent.clientHeight : this.canvas.clientHeight || 300);
+    const pw = parent ? parent.clientWidth : 0;
+    const ph = parent ? parent.clientHeight : 0;
+    const w = pw > 10 ? pw : 320;
+    const h = ph > 10 ? ph : 230;
     this.renderer.setSize(w, h, false);
     this.camera.aspect = w / h;
     this.camera.updateProjectionMatrix();
@@ -447,6 +449,7 @@ window.MyoWeb3D = {
   setFinish: (finish) => engine.setFinish(finish),
   setStamp: (stampId) => engine.setStamp(stampId),
   setAutoRotate: (enabled) => engine.setAutoRotate(enabled),
+  resize: () => engine.resize(),
   isActive: () => engine.isActive(),
 };
 
