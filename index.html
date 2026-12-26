@@ -11,14 +11,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="web/styles.css" />
-  <script type="importmap">
-    {
-      "imports": {
-        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
-        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
-      }
-    }
-  </script>
 </head>
 <body>
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
@@ -40,9 +32,9 @@
         <img src="web/assets/logo-wordmark.png" alt="Myo" class="brand-wordmark" />
       </a>
       <nav class="nav-links" aria-label="Navegación principal">
+        <a href="#galeria">Capturas</a>
         <a href="#flujo">Cómo funciona</a>
         <a href="#funciones">Funciones</a>
-        <a href="#comparativa">Comparativa</a>
         <a href="#enterprise">Equipos</a>
         <a href="#planes">Planes</a>
         <a href="#faq">Preguntas</a>
@@ -55,9 +47,9 @@
       </div>
     </div>
     <div class="mobile-menu" id="mobileMenu">
+      <a href="#galeria">Capturas</a>
       <a href="#flujo">Cómo funciona</a>
       <a href="#funciones">Funciones</a>
-      <a href="#comparativa">Comparativa</a>
       <a href="#enterprise">Equipos</a>
       <a href="#planes">Planes</a>
       <a href="#faq">Preguntas</a>
@@ -66,7 +58,7 @@
   </header>
 
   <main id="top">
-    <!-- HERO WITH REAL MYO PHONE DEMO -->
+    <!-- HERO WITH NON-INTERACTIVE REAL APP SHOWCASE -->
     <section class="hero">
       <div class="hero-watermark" aria-hidden="true">MYO</div>
       <div class="container hero-grid">
@@ -76,7 +68,7 @@
             Para talleres de estampado · Funciona sin internet
           </div>
           <h1>
-            <span class="reveal-line"><span>Diseña en <span class="accent">3D</span>,</span></span>
+            <span class="reveal-line"><span>Diseña en <span class="accent shimmer-text">3D</span>,</span></span>
             <span class="reveal-line"><span>cotiza en segundos</span></span>
             <span class="reveal-line"><span>y controla tu taller.</span></span>
           </h1>
@@ -86,7 +78,7 @@
 
           <div class="hero-cta-row">
             <a href="#beta" class="btn btn-primary btn-magnetic">Unirme a la Beta en Android</a>
-            <a href="#top" class="btn btn-ghost btn-magnetic" data-jump-tab="1">Probar Estudio 3D →</a>
+            <a href="#galeria" class="btn btn-ghost btn-magnetic">Ver la app por dentro ↓</a>
           </div>
 
           <div class="hero-metrics">
@@ -97,275 +89,55 @@
           </div>
         </div>
 
-        <!-- AUTHENTIC MYO APP PHONE DEMO -->
-        <div class="hero-visual">
-          <div class="float-chip fc-1">✓ +$145 ganancia calculada</div>
-          <div class="float-chip fc-3">● Equipo conectado</div>
-          <div class="float-chip fc-2">🔥 Racha 14 días</div>
+        <!-- NON-INTERACTIVE LAYERED REAL-SCREEN SHOWCASE -->
+        <div class="hero-visual" aria-label="Galería automática de pantallas reales de Myo">
+          <div class="hero-halo" aria-hidden="true"></div>
 
-          <div class="phone-frame" id="phoneFrame">
-            <div class="phone-screen">
-              <!-- Android status bar -->
+          <figure class="float-screen-card fsc-left" aria-hidden="true">
+            <img src="web/assets/screens/screen-balance.png" alt="" />
+            <figcaption>Ganancias netas reales</figcaption>
+          </figure>
+
+          <figure class="float-screen-card fsc-right" aria-hidden="true">
+            <img src="web/assets/screens/screen-lienzo.png" alt="" />
+            <figcaption>Cálculo automático de rollo</figcaption>
+          </figure>
+
+          <div class="showcase-phone" id="heroShowcase">
+            <div class="showcase-screen">
               <div class="android-status">
                 <span>12:40</span>
                 <span class="punch-hole"></span>
                 <span>5G · 100%</span>
               </div>
 
-              <!-- 5 Real App Screens -->
-              <div class="phone-views">
-                <!-- TAB 0: COTIZAR -->
-                <div class="app-view" data-view="0">
-                  <div style="font-weight:900;font-size:1rem;color:var(--cream);">Cotización rápida</div>
-                  <div class="app-card-cream">
-                    <div class="app-card-title">Tipo de prenda</div>
-                    <div class="app-pills" style="margin-bottom:10px;">
-                      <button type="button" class="mini-pill dark active" data-pq-garment="14">Hoodie</button>
-                      <button type="button" class="mini-pill dark" data-pq-garment="7">Oversized</button>
-                      <button type="button" class="mini-pill dark" data-pq-garment="8">Polo</button>
-                    </div>
-                    <div class="app-card-title">Técnica</div>
-                    <div class="app-pills" style="margin-bottom:12px;">
-                      <button type="button" class="mini-pill dark active" data-pq-tech="dtf">DTF</button>
-                      <button type="button" class="mini-pill dark" data-pq-tech="sub">Sublimación</button>
-                    </div>
-                    <div style="display:flex;justify-content:space-between;font-size:0.74rem;font-weight:800;margin-bottom:4px;">
-                      <span>Cantidad</span><span id="pqQtyVal">20 und.</span>
-                    </div>
-                    <input type="range" id="pqQty" min="5" max="60" value="20" style="width:100%;accent-color:#162661;" />
-                  </div>
-                  <div class="balance-card" style="padding:14px;">
-                    <div class="bal-sec-label">GANANCIA ESTIMADA (50%)</div>
-                    <div style="font-family:var(--font-display);font-size:1.95rem;font-weight:700;color:var(--cream);" id="pqProfit">$205</div>
-                    <div style="display:flex;justify-content:space-between;margin-top:8px;font-size:0.72rem;color:var(--cream-dim);">
-                      <span>Precio c/u: <strong style="color:var(--cream);" id="pqUnit">$30.75</strong></span>
-                      <span>Material: <strong style="color:var(--sky);" id="pqRoll">5.0 m</strong></span>
-                    </div>
-                  </div>
-                  <button type="button" class="btn btn-primary btn-sm" style="width:100%;" data-open-pdf>
-                    Ver Orden de Trabajo PDF
-                  </button>
+              <div class="showcase-stage">
+                <div class="showcase-slide active" data-caption="Estudio 3D · Captura real">
+                  <img src="web/assets/screens/screen-mockup3d.png" alt="Pantalla real del Estudio 3D de Myo" />
                 </div>
-
-                <!-- TAB 1: MOCKUPS (REAL 3D STUDIO) -->
-                <div class="app-view" data-view="1">
-                  <div style="display:flex;justify-content:space-between;align-items:center;">
-                    <strong style="font-size:0.9rem;color:var(--cream);">Estudio 3D</strong>
-                    <div class="app-pills">
-                      <button type="button" class="mini-pill active" data-garment="hoodie">Hoodie</button>
-                      <button type="button" class="mini-pill" data-garment="oversized">Overs.</button>
-                      <button type="button" class="mini-pill" data-garment="cap">Gorra</button>
-                      <button type="button" class="mini-pill" data-garment="mug">Taza</button>
-                    </div>
-                  </div>
-                  <div class="garment-stage finish-matte" id="garmentStage">
-                    <span class="drag-hint" id="dragHint">Cargando 3D...</span>
-                    <button type="button" class="rotate-chip" id="rotateBtn">Rotar 360°</button>
-                    <canvas id="myo3dCanvas" aria-label="Visor 3D de prendas Myo"></canvas>
-                    <div class="svg-fallback" id="svgFallback"></div>
-                    <span class="zone-label" id="activeZoneLabel">Zona: Cuerpo</span>
-                  </div>
-                  <div class="app-pills" style="justify-content:space-between;align-items:center;">
-                    <div class="app-pills" id="zonePills"></div>
-                  </div>
-                  <div class="app-pills" style="justify-content:space-between;align-items:center;">
-                    <div class="app-pills">
-                      <button type="button" class="mini-pill active" data-stamp="myo26">MYO '26</button>
-                      <button type="button" class="mini-pill" data-stamp="taller360">360°</button>
-                      <button type="button" class="mini-pill" data-stamp="craftlab">Craft</button>
-                      <button type="button" class="mini-pill" data-stamp="none">Limpio</button>
-                    </div>
-                    <div class="app-pills">
-                      <button type="button" class="mini-pill active" data-finish="matte">Mate</button>
-                      <button type="button" class="mini-pill" data-finish="gloss">Brillo</button>
-                      <button type="button" class="mini-pill" data-finish="metallic">Metál.</button>
-                    </div>
-                  </div>
-                  <div class="swatch-row">
-                    <span style="font-size:0.66rem;font-weight:700;color:var(--cream-dim);">Color</span>
-                    <div class="swatches">
-                      <button type="button" class="swatch active" data-swatch="#162661" style="background:#162661" aria-label="Azul Myo"></button>
-                      <button type="button" class="swatch" data-swatch="#F1E4D1" style="background:#F1E4D1" aria-label="Crema"></button>
-                      <button type="button" class="swatch" data-swatch="#1E293B" style="background:#1E293B" aria-label="Negro"></button>
-                      <button type="button" class="swatch" data-swatch="#3F6212" style="background:#3F6212" aria-label="Olivo"></button>
-                      <button type="button" class="swatch" data-swatch="#B91C1C" style="background:#B91C1C" aria-label="Vinotinto"></button>
-                      <button type="button" class="swatch" data-swatch="#0369A1" style="background:#0369A1" aria-label="Petróleo"></button>
-                    </div>
-                  </div>
+                <div class="showcase-slide" data-caption="Cotizador guiado · Captura real">
+                  <img src="web/assets/screens/screen-cotizar.png" alt="Pantalla real del cotizador paso a paso de Myo" />
                 </div>
-
-                <!-- TAB 2: INICIO (REAL DASHBOARD) -->
-                <div class="app-view active" data-view="2">
-                  <div class="dash-header">
-                    <div class="dash-brand">
-                      <div class="dash-avatar"><img src="web/assets/logo-mark.png" alt="Myo" /></div>
-                      <div>
-                        <div class="dash-title">Myo</div>
-                        <div class="dash-slogan" id="dashSlogan">Haz tu propia marca</div>
-                      </div>
-                    </div>
-                    <button type="button" class="crm-pill" id="openCrmDemo">
-                      CRM <span class="crm-badge">2</span>
-                    </button>
-                  </div>
-
-                  <div class="balance-card">
-                    <div class="organic-ring or-1"></div>
-                    <div class="organic-ring or-2"></div>
-                    <div class="organic-ring or-3"></div>
-
-                    <div class="bal-top">
-                      <div>
-                        <button type="button" class="bal-label-btn" id="balModeBtn">
-                          <span id="balLabelText">GANANCIAS NETAS</span> ⇄
-                        </button>
-                        <div class="briefing-pill">
-                          <span>VER BRIEFING</span>
-                          <span class="briefing-dot"></span>
-                          <span>›</span>
-                        </div>
-                      </div>
-                      <div>
-                        <div class="sales-pill">12 VENTAS</div>
-                        <button type="button" class="curr-pill" id="currToggleBtn">$ USD</button>
-                      </div>
-                    </div>
-
-                    <button type="button" class="bal-amount" id="balAmountBtn">$486,50</button>
-                    <div class="bal-divider"></div>
-
-                    <div class="bal-sec-row">
-                      <div>
-                        <div class="bal-sec-label">INVERSIÓN</div>
-                        <div class="bal-sec-val" id="balSecVal">$820,00</div>
-                      </div>
-                      <div style="text-align:right;">
-                        <div class="bal-sec-label">MODO PRIVACIDAD</div>
-                        <button type="button" class="privacy-pill" id="privacyToggleBtn">VISIBLE</button>
-                      </div>
-                    </div>
-
-                    <button type="button" class="rate-strip" id="rateToggleBtn">
-                      <div class="rate-left">
-                        <span class="rate-sym" id="rateSym">$</span>
-                        <div>
-                          <div class="rate-kicker" id="rateKicker">Tasa Dólar (USD)</div>
-                          <div class="rate-val" id="rateVal">$1 = 62 Bs</div>
-                        </div>
-                      </div>
-                      <span class="rate-cta">AJUSTAR ›</span>
-                    </button>
-                  </div>
-
-                  <div class="dash-sec-head">
-                    <span>Cotizaciones Recientes</span>
-                    <button type="button" class="see-all-btn" data-jump-tab="3">VER TODO ›</button>
-                  </div>
-
-                  <button type="button" class="quote-mini" data-jump-tab="3">
-                    <span class="quote-mini-icon sold">✓</span>
-                    <span class="quote-mini-main">
-                      <strong>Club Norte</strong>
-                      <span>20 Hoodies · DTF Textil</span>
-                    </span>
-                    <span class="quote-badge sold">VENDIDO</span>
-                  </button>
-
-                  <button type="button" class="quote-mini" data-jump-tab="3">
-                    <span class="quote-mini-icon dep">T</span>
-                    <span class="quote-mini-main">
-                      <strong>Café Bruma</strong>
-                      <span>15 Oversized · Abono $60</span>
-                    </span>
-                    <span class="quote-badge dep">ABONADO</span>
-                  </button>
+                <div class="showcase-slide" data-caption="Cobranza y PDF · Captura real">
+                  <img src="web/assets/screens/screen-historial.png" alt="Pantalla real de pedidos y cobranza de Myo" />
                 </div>
-
-                <!-- TAB 3: HISTORIAL -->
-                <div class="app-view" data-view="3">
-                  <div style="font-weight:900;font-size:1rem;color:var(--cream);">Historial y Pedidos</div>
-                  <div style="font-size:0.68rem;color:var(--cream-dim);">Toca la etiqueta para cambiar de etapa:</div>
-                  <div class="phone-order-card">
-                    <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
-                      <strong style="font-size:0.84rem;">Club Norte</strong>
-                      <button type="button" class="stage-pill-btn" data-stage-idx="0">Por producir</button>
-                    </div>
-                    <div class="app-sub-label" style="margin-top:4px;">20 Hoodies · Azul Myo / Crema</div>
-                  </div>
-                  <div class="phone-order-card" style="border-left-color:#2563eb;">
-                    <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
-                      <strong style="font-size:0.84rem;">Café Bruma</strong>
-                      <button type="button" class="stage-pill-btn" data-stage-idx="1">En proceso</button>
-                    </div>
-                    <div class="app-sub-label" style="margin-top:4px;">15 Oversized · Resta $125</div>
-                  </div>
-                  <button type="button" class="btn btn-primary btn-sm" style="width:100%;" data-open-pdf>
-                    Abrir Orden de Trabajo PDF
-                  </button>
-                </div>
-
-                <!-- TAB 4: AJUSTES -->
-                <div class="app-view" data-view="4">
-                  <div style="font-weight:900;font-size:1rem;color:var(--cream);">Ajustes y Racha</div>
-                  <div class="app-card-cream" style="display:flex;align-items:center;gap:12px;">
-                    <div style="width:42px;height:42px;border-radius:14px;background:rgba(249,115,22,0.16);display:flex;align-items:center;justify-content:center;font-size:1.3rem;">🔥</div>
-                    <div>
-                      <strong style="font-size:0.9rem;">Myo Racha: 14 días</strong>
-                      <div class="app-sub-label">Sigue cotizando para desbloquear logros</div>
-                    </div>
-                  </div>
-                  <div class="app-card-cream">
-                    <div class="app-card-title">Tu Taller</div>
-                    <div class="app-sub-label">Marca blanca · Tasas USD/EUR/Bs · Respaldo local · Equipo Enterprise</div>
-                  </div>
-                  <a href="#planes" class="btn btn-primary btn-sm" style="width:100%;">Ver todos los planes</a>
-                </div>
-
-                <!-- IN-PHONE CRM MINI OVERLAY -->
-                <div class="crm-overlay" id="crmOverlay">
-                  <div style="display:flex;justify-content:space-between;align-items:center;">
-                    <strong style="font-size:0.96rem;color:var(--cream);">Clientes frecuentes</strong>
-                    <button type="button" class="see-all-btn" id="closeCrmDemo">← Volver</button>
-                  </div>
-                  <div class="crm-client-card">
-                    <div style="display:flex;justify-content:space-between;font-weight:900;font-size:0.84rem;">
-                      <span>Café Bruma</span><span style="color:#b45309;">Resta $125</span>
-                    </div>
-                    <div class="app-sub-label">3 pedidos · Seguimiento por WhatsApp</div>
-                  </div>
-                  <div class="crm-client-card ok">
-                    <div style="display:flex;justify-content:space-between;font-weight:900;font-size:0.84rem;">
-                      <span>Club Norte</span><span style="color:#047857;">Al día</span>
-                    </div>
-                    <div class="app-sub-label">Cliente VIP · 5 pedidos cerrados</div>
-                  </div>
+                <div class="showcase-slide" data-caption="Marca blanca y respaldo · Captura real">
+                  <img src="web/assets/screens/screen-backup.png" alt="Pantalla real de respaldo y encabezado PDF de Myo" />
                 </div>
               </div>
 
-              <!-- EXACT MYO STATIC TAB BAR -->
-              <div class="myo-tabbar">
-                <div class="myo-cmd-arch">
-                  <span class="myo-cmd-title" id="myoCmdTitle">INICIO</span>
+              <div class="showcase-caption">
+                <div class="showcase-caption-row">
+                  <span id="showcaseCaptionText">Estudio 3D · Captura real</span>
+                  <div class="reel-dots" aria-hidden="true">
+                    <span class="reel-dot active"></span>
+                    <span class="reel-dot"></span>
+                    <span class="reel-dot"></span>
+                    <span class="reel-dot"></span>
+                  </div>
                 </div>
-                <div class="myo-nav-cream">
-                  <div class="orbital-squircle" id="orbitalSquircle"></div>
-
-                  <button type="button" class="myo-tab-btn" aria-label="Cotizar">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="11" x2="10" y2="11"/><line x1="14" y1="11" x2="16" y2="11"/><line x1="8" y1="15" x2="10" y2="15"/><line x1="14" y1="15" x2="16" y2="15"/></svg>
-                  </button>
-                  <button type="button" class="myo-tab-btn" aria-label="Mockups">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
-                  </button>
-                  <button type="button" class="myo-tab-btn active" aria-label="Inicio">
-                    <svg width="23" height="23" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l9 8h-3v9h-5v-6h-2v6H6v-9H3l9-8z"/></svg>
-                  </button>
-                  <button type="button" class="myo-tab-btn" aria-label="Historial">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 2v20l3-2 3 2 3-2 3 2 4-2V2H4z"/><line x1="8" y1="8" x2="16" y2="8"/><line x1="8" y1="12" x2="14" y2="12"/></svg>
-                  </button>
-                  <button type="button" class="myo-tab-btn" aria-label="Ajustes">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-                    <span class="streak-mini-badge">🔥14</span>
-                  </button>
+                <div class="showcase-progress" aria-hidden="true">
+                  <div class="showcase-progress-fill" id="showcaseProgressFill"></div>
                 </div>
               </div>
             </div>
@@ -394,7 +166,110 @@
       </div>
     </div>
 
-    <!-- 4-STEP WORKFLOW -->
+    <!-- REAL APP GALLERY -->
+    <section class="section" id="galeria">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-kicker">Capturas reales de la app</span>
+          <h2>Así se ve Myo por dentro</h2>
+          <p>Pantallas reales tomadas directo desde Myo. Cada detalle está pensado para trabajar rápido desde el teléfono.</p>
+        </div>
+
+        <div class="gallery-grid">
+          <article class="screen-card glow-card reveal">
+            <div class="screen-card-head">
+              <span class="screen-tag">Estudio 3D</span>
+              <h3>Estudio de Mockups 3D</h3>
+            </div>
+            <div class="screen-shot-wrap">
+              <img src="web/assets/screens/screen-mockup3d.png" alt="Captura real del Estudio de Mockups 3D en Myo" loading="lazy" />
+            </div>
+            <ul class="screen-legend">
+              <li><span class="leg-num n1">1</span><span>Vista 360° con accesos rápidos a frente, espalda y costados.</span></li>
+              <li><span class="leg-num n2">2</span><span>Lienzo sincronizado para ubicar tus diseños con precisión.</span></li>
+              <li><span class="leg-num n3">3</span><span>Herramientas de texto, formas, colores, capas y plantillas.</span></li>
+            </ul>
+          </article>
+
+          <article class="screen-card glow-card reveal" data-delay="1">
+            <div class="screen-card-head">
+              <span class="screen-tag">Inicio</span>
+              <h3>Panel de Balance y Ganancias</h3>
+            </div>
+            <div class="screen-shot-wrap">
+              <img src="web/assets/screens/screen-balance.png" alt="Captura real del Panel de Balance y Ganancias en Myo" loading="lazy" />
+            </div>
+            <ul class="screen-legend">
+              <li><span class="leg-num n1">1</span><span>Alterna entre ganancias netas, facturación y por cobrar.</span></li>
+              <li><span class="leg-num n2">2</span><span>Cambia de moneda al toque entre USD, EUR y bolívares.</span></li>
+              <li><span class="leg-num n3">3</span><span>Oculta tus montos frente a clientes con el Modo Privacidad.</span></li>
+            </ul>
+          </article>
+
+          <article class="screen-card glow-card reveal" data-delay="2">
+            <div class="screen-card-head">
+              <span class="screen-tag">Cotizar</span>
+              <h3>Cotizador Paso a Paso</h3>
+            </div>
+            <div class="screen-shot-wrap">
+              <img src="web/assets/screens/screen-cotizar.png" alt="Captura real del Cotizador Paso a Paso en Myo" loading="lazy" />
+            </div>
+            <ul class="screen-legend">
+              <li><span class="leg-num n1">1</span><span>Flujo guiado para armar presupuestos sin olvidar ningún costo.</span></li>
+              <li><span class="leg-num n2">2</span><span>Sube diseños y elige textil, gorra, taza o material POP.</span></li>
+              <li><span class="leg-num n3">3</span><span>Define medidas en cm, cantidades y edición rápida de imágenes.</span></li>
+            </ul>
+          </article>
+
+          <article class="screen-card glow-card reveal">
+            <div class="screen-card-head">
+              <span class="screen-tag">Producción</span>
+              <h3>Acomodo del Lienzo</h3>
+            </div>
+            <div class="screen-shot-wrap">
+              <img src="web/assets/screens/screen-lienzo.png" alt="Captura real del acomodo de lienzo en Myo" loading="lazy" />
+            </div>
+            <ul class="screen-legend">
+              <li><span class="leg-num n1">1</span><span>Calcula el área exacta de impresión y separación entre piezas.</span></li>
+              <li><span class="leg-num n2">2</span><span>Muestra los metros totales al instante para cuidar tu material.</span></li>
+              <li><span class="leg-num n3">3</span><span>Elige entre acomodo automático o ajuste manual libre.</span></li>
+            </ul>
+          </article>
+
+          <article class="screen-card glow-card reveal" data-delay="1">
+            <div class="screen-card-head">
+              <span class="screen-tag">Historial</span>
+              <h3>Pedidos y Cobranza</h3>
+            </div>
+            <div class="screen-shot-wrap">
+              <img src="web/assets/screens/screen-historial.png" alt="Captura real de Pedidos y Cobranza en Myo" loading="lazy" />
+            </div>
+            <ul class="screen-legend">
+              <li><span class="leg-num n1">1</span><span>Controla cada etapa del pedido: Cotizado, Abonado o Entregado.</span></li>
+              <li><span class="leg-num n2">2</span><span>Registra abonos rápidos o liquida el saldo pendiente en un toque.</span></li>
+              <li><span class="leg-num n3">3</span><span>Genera factura PDF profesional, agenda entrega o comparte.</span></li>
+            </ul>
+          </article>
+
+          <article class="screen-card glow-card reveal" data-delay="2">
+            <div class="screen-card-head">
+              <span class="screen-tag">Ajustes</span>
+              <h3>Respaldo y Marca Propia</h3>
+            </div>
+            <div class="screen-shot-wrap">
+              <img src="web/assets/screens/screen-backup.png" alt="Captura real de Respaldo y Marca Propia en Myo" loading="lazy" />
+            </div>
+            <ul class="screen-legend">
+              <li><span class="leg-num n1">1</span><span>Exporta una copia completa de tu taller en segundos.</span></li>
+              <li><span class="leg-num n2">2</span><span>Restaura tus precios e historial al cambiar de teléfono.</span></li>
+              <li><span class="leg-num n3">3</span><span>Personaliza el encabezado PDF con tu logo y colores.</span></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4-STEP VISUAL TIMELINE (NON-INTERACTIVE) -->
     <section class="section" id="flujo">
       <div class="container">
         <div class="section-head reveal">
@@ -403,63 +278,44 @@
           <p>Todo está conectado para que cotizar, estampar y entregar sea rápido y sin errores.</p>
         </div>
 
-        <div class="workflow-grid reveal">
-          <div class="workflow-steps">
-            <button type="button" class="wf-step active">
-              <span class="wf-num">PASO 01</span>
+        <div class="story-wrap reveal">
+          <div class="story-track" aria-hidden="true"></div>
+          <div class="story-grid">
+            <article class="story-card glow-card">
+              <span class="story-num">01</span>
+              <div class="story-thumb">
+                <img src="web/assets/screens/screen-cotizar.png" alt="Paso 1: Prepara tus diseños" loading="lazy" />
+              </div>
               <h3>Prepara tus diseños</h3>
-              <p>Carga tus imágenes o logos, ajusta sus medidas reales y déjalos listos para estampar.</p>
-            </button>
-            <button type="button" class="wf-step">
-              <span class="wf-num">PASO 02</span>
-              <h3>Muéstralo en 3D</h3>
-              <p>Elige la prenda, pinta cada zona por separado y gírala para aprobarla con tu cliente.</p>
-            </button>
-            <button type="button" class="wf-step">
-              <span class="wf-num">PASO 03</span>
-              <h3>Calcula tu ganancia</h3>
-              <p>Obtén al instante cuánto material necesitas, cuánto invertirás y cuánto te queda libre.</p>
-            </button>
-            <button type="button" class="wf-step">
-              <span class="wf-num">PASO 04</span>
-              <h3>Envía la orden al taller</h3>
-              <p>Genera la hoja técnica lista para imprimir y avisa a tu cliente o equipo por WhatsApp.</p>
-            </button>
-          </div>
+              <p>Sube tus imágenes, ajusta medidas reales en cm y selecciona el tipo de producto.</p>
+            </article>
 
-          <div class="workflow-stage">
-            <div class="wf-panel active">
-              <div class="wf-mock-card">
-                <strong style="font-family:var(--font-display);font-size:1.05rem;">Paso 1 · Tus diseños listos</strong>
-                <div class="wf-row"><span>Logo del pecho</span><span class="mono">22 × 18 cm</span></div>
-                <div class="wf-row"><span>Estampado espalda</span><span class="mono">28 × 34 cm</span></div>
-                <div class="wf-row"><span>Detalle manga</span><span class="mono">8 × 8 cm</span></div>
+            <article class="story-card glow-card" data-delay="1">
+              <span class="story-num">02</span>
+              <div class="story-thumb">
+                <img src="web/assets/screens/screen-mockup3d.png" alt="Paso 2: Muéstralo en 3D" loading="lazy" />
               </div>
-            </div>
-            <div class="wf-panel">
-              <div class="wf-mock-card">
-                <strong style="font-family:var(--font-display);font-size:1.05rem;">Paso 2 · Vista previa 3D real</strong>
-                <div class="wf-row"><span>Hoodie multiparte</span><span class="mono">Gira 360°</span></div>
-                <div class="wf-row"><span>Colores por zona</span><span class="mono">Cuerpo · Mangas · Capucha</span></div>
-                <div class="wf-row"><span>Acabado visual</span><span class="mono">Mate · Brillo · Metálico</span></div>
+              <h3>Muéstralo en 3D</h3>
+              <p>Pinta cada zona de la prenda por separado y gírala 360° para aprobarla con tu cliente.</p>
+            </article>
+
+            <article class="story-card glow-card" data-delay="2">
+              <span class="story-num">03</span>
+              <div class="story-thumb">
+                <img src="web/assets/screens/screen-balance.png" alt="Paso 3: Calcula tu ganancia" loading="lazy" />
               </div>
-            </div>
-            <div class="wf-panel">
-              <div class="wf-mock-card">
-                <strong style="font-family:var(--font-display);font-size:1.05rem;">Paso 3 · Cuenta clara en tu moneda</strong>
-                <div class="wf-row"><span>Aprovechamiento de rollo</span><span class="mono" style="color:#047857;">91%</span></div>
-                <div class="wf-row"><span>Precios en USD, EUR y Bs</span><span class="mono">Actualizable</span></div>
-                <div class="wf-row"><span>Ganancia neta visible</span><span class="mono" style="color:#047857;">Al instante</span></div>
+              <h3>Calcula tu ganancia</h3>
+              <p>Revisa inversión, metros de material y utilidad neta en tu moneda al instante.</p>
+            </article>
+
+            <article class="story-card glow-card" data-delay="3">
+              <span class="story-num">04</span>
+              <div class="story-thumb">
+                <img src="web/assets/screens/screen-historial.png" alt="Paso 4: Cobra y entrega en orden" loading="lazy" />
               </div>
-            </div>
-            <div class="wf-panel">
-              <div class="wf-mock-card">
-                <strong style="font-family:var(--font-display);font-size:1.05rem;">Paso 4 · Producción coordinada</strong>
-                <div class="wf-row"><span>Orden de Trabajo PDF</span><span class="mono">Con checklist QC</span></div>
-                <div class="wf-row"><span>Avisos a clientes</span><span class="mono" style="color:#047857;">WhatsApp 1 toque</span></div>
-                <div class="wf-row"><span>Equipo sincronizado</span><span class="mono">● En vivo</span></div>
-              </div>
-            </div>
+              <h3>Cobra y entrega en orden</h3>
+              <p>Registra abonos, imprime la Orden de Trabajo PDF y comparte el comprobante.</p>
+            </article>
           </div>
         </div>
       </div>
@@ -500,7 +356,7 @@
             <p>Imprime o envía al taller una sola hoja con vistas frente y espalda, medidas exactas, tallas, colores y lista de control de calidad.</p>
             <div class="chip-list">
               <span class="chip emerald">Incluida en el plan gratis</span>
-              <button type="button" class="chip" style="cursor:pointer;" data-open-pdf>Ver ejemplo ↗</button>
+              <span class="chip">Checklist de calidad</span>
             </div>
           </article>
 
@@ -560,9 +416,7 @@
         </div>
 
         <div class="compare-cta reveal">
-          <button type="button" class="btn btn-primary btn-magnetic" data-open-pdf>
-            Probar Orden de Trabajo PDF interactiva
-          </button>
+          <a href="#beta" class="btn btn-primary btn-magnetic">Empieza gratis en la Beta →</a>
         </div>
       </div>
     </section>
@@ -772,10 +626,10 @@
       <div class="container">
         <div class="cta-banner reveal">
           <h2>Lleva tu taller al siguiente nivel</h2>
-          <p>Únete a la prueba cerrada en Google Play y sé de los primeros en usar Myo en tu negocio.</p>
+          <p>Únete a la prueba cerrada en Android. Te respondemos rápido con el acceso directo y soporte personalizado para tu negocio.</p>
           <div class="cta-buttons">
-            <a class="btn btn-navy btn-magnetic" data-mailto="beta" href="#">Solicitar acceso a la Beta</a>
-            <button type="button" class="btn btn-ghost btn-magnetic" style="color:var(--navy);border-color:rgba(22,38,97,0.28);" data-copy-email>Copiar correo</button>
+            <a class="btn btn-navy btn-magnetic" data-mailto="beta" href="#">Solicitar acceso por correo</a>
+            <button type="button" class="btn btn-ghost" style="color:var(--navy);border-color:rgba(22,38,97,0.28);" data-copy-email>Copiar correo</button>
           </div>
         </div>
       </div>
@@ -796,42 +650,9 @@
     </div>
   </footer>
 
-  <!-- ORDEN DE TRABAJO PDF MODAL -->
-  <div class="pdf-modal" id="pdfModal" role="dialog" aria-modal="true" aria-labelledby="pdfModalTitle">
-    <div class="pdf-sheet">
-      <div class="pdf-head">
-        <div>
-          <h3 class="pdf-title" id="pdfModalTitle">MYO · ORDEN DE TRABAJO #OT-084</h3>
-          <div class="pdf-sub">Cliente: Club Norte · Entrega: Viernes · Sin costos ni precios internos</div>
-        </div>
-        <button type="button" class="pdf-close" id="pdfClose" aria-label="Cerrar">×</button>
-      </div>
-      <table class="pdf-table">
-        <thead><tr><th>Prenda</th><th>Color</th><th>S</th><th>M</th><th>L</th><th>XL</th><th>Total</th></tr></thead>
-        <tbody><tr><td>Hoodie</td><td>Azul Myo / Crema</td><td>4</td><td>8</td><td>6</td><td>2</td><td><strong>20</strong></td></tr></tbody>
-      </table>
-      <table class="pdf-table">
-        <thead><tr><th>Lado</th><th>Diseño</th><th>Tamaño</th><th>Indicaciones</th></tr></thead>
-        <tbody>
-          <tr><td>Frente</td><td>MYO '26</td><td class="mono">22 × 18 cm</td><td>Centrado al pecho</td></tr>
-          <tr><td>Espalda</td><td>Taller 360°</td><td class="mono">28 × 34 cm</td><td>Planchar 160°C · 15s</td></tr>
-        </tbody>
-      </table>
-      <div style="font-weight:800;font-size:0.84rem;color:var(--navy);margin-top:14px;">Control de calidad (haz clic para probar):</div>
-      <div class="pdf-qc">
-        <label class="qc-item"><input type="checkbox" checked /> Colores y tallas correctas</label>
-        <label class="qc-item"><input type="checkbox" /> Medidas confirmadas</label>
-        <label class="qc-item"><input type="checkbox" /> Acabado y curado listos</label>
-        <label class="qc-item"><input type="checkbox" /> Empacado para entrega</label>
-      </div>
-      <div class="qc-status" id="qcStatus">1/4 revisado</div>
-    </div>
-  </div>
-
   <button type="button" class="back-to-top" id="backToTop" aria-label="Volver arriba">↑</button>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script type="module" src="web/studio3d.js"></script>
   <script src="web/app.js"></script>
 </body>
 </html>
