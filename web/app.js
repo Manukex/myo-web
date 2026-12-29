@@ -28,8 +28,8 @@ function hydrateContacts() {
   });
   document.querySelectorAll('[data-mailto="beta"]').forEach((el) => {
     el.href = buildMailto(
-      'Acceso Beta Cerrada — Myo',
-      'Hola equipo de Myo,\n\nQuiero unirme a la prueba cerrada en Google Play.\nNombre del taller: \nCorreo de Google Play: \n'
+      'Acceso Beta Cerrada — 1 año gratis de Myo Enterprise',
+      'Hola equipo de Myo,\n\nQuiero unirme a la Beta cerrada en Android y aplicar al año gratis de Myo Enterprise.\nNombre del taller: \nCorreo de Google Play: \n'
     );
   });
   document.querySelectorAll('[data-mailto="enterprise"]').forEach((el) => {
@@ -270,10 +270,23 @@ function initCatalogFilter() {
   });
 }
 
+/* ---------- 9. Promotional Video Overlay ---------- */
+function initPromoVideo() {
+  const video = document.getElementById('promoVideo');
+  const overlay = document.getElementById('videoPlayOverlay');
+  if (!video || !overlay) return;
+  overlay.addEventListener('click', () => {
+    video.play().catch(() => {});
+  });
+  video.addEventListener('play', () => overlay.classList.add('hidden'));
+  video.addEventListener('ended', () => overlay.classList.remove('hidden'));
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   hydrateContacts();
   initScrollChrome();
   initHeroShowcase();
+  initPromoVideo();
   initCatalogFilter();
   initPricing();
   initFaq();
