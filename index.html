@@ -10,20 +10,11 @@
   <link rel="apple-touch-icon" href="web/assets/favicon.png?v=2" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="web/styles.css?v=20261229" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700&family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="web/styles.css?v=20261229b" />
 </head>
 <body>
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
-  <div class="grain-overlay" aria-hidden="true"></div>
-  <div class="cursor-spotlight" id="cursorSpotlight" aria-hidden="true"></div>
-
-  <div class="ambient-bg" aria-hidden="true">
-    <div class="aurora-grid"></div>
-    <div class="orb orb-1"></div>
-    <div class="orb orb-2"></div>
-    <div class="orb orb-3"></div>
-  </div>
 
   <!-- NAVBAR -->
   <header class="navbar" id="navbar">
@@ -34,15 +25,14 @@
       </a>
       <nav class="nav-links" aria-label="Navegación principal">
         <a href="#video">Video</a>
-        <a href="#nosotros">Qué es Myo</a>
-        <a href="#perfiles">Para quién es</a>
-        <a href="#catalogo">Modelos 3D</a>
-        <a href="#galeria">Capturas</a>
-        <a href="#enterprise">Equipos</a>
+        <a href="#catalogo">Estudio 3D</a>
+        <a href="#rentabilidad">Rentabilidad</a>
+        <a href="#taller">Taller</a>
+        <a href="#capturas">Capturas</a>
         <a href="#planes">Planes</a>
       </nav>
       <div class="nav-actions">
-        <a href="#beta" class="btn btn-primary btn-sm btn-magnetic">Acceso Beta</a>
+        <a href="#beta" class="btn btn-sky btn-sm">Beta · 1 año gratis</a>
         <button class="hamburger" id="hamburger" type="button" aria-label="Abrir menú" aria-expanded="false">
           <span></span><span></span><span></span>
         </button>
@@ -50,47 +40,34 @@
     </div>
     <div class="mobile-menu" id="mobileMenu">
       <a href="#video">Video</a>
-      <a href="#nosotros">Qué es Myo</a>
-      <a href="#perfiles">Para quién es</a>
-      <a href="#catalogo">Modelos 3D</a>
-      <a href="#galeria">Capturas</a>
-      <a href="#enterprise">Equipos</a>
+      <a href="#catalogo">Estudio 3D</a>
+      <a href="#rentabilidad">Rentabilidad</a>
+      <a href="#taller">Taller</a>
+      <a href="#capturas">Capturas</a>
       <a href="#planes">Planes</a>
-      <a href="#beta" class="btn btn-primary btn-sm">Solicitar Acceso Beta</a>
+      <a href="#beta">Unirme a la Beta</a>
     </div>
   </header>
 
   <main id="top">
     <!-- HERO -->
-    <section class="hero">
+    <section class="band band-dark hero">
       <div class="container hero-grid">
-        <div class="hero-copy">
-          <div class="hero-brand-lockup">
-            <img src="web/assets/logo-mark.png" alt="Emblema Myo" class="hero-brand-mark" />
-            <div class="hero-brand-text">
-              <img src="web/assets/logo-wordmark.png" alt="Myo" class="hero-brand-wordmark" />
-              <span class="hero-brand-tagline">Viste tus ideas, estampa tu realidad</span>
-            </div>
-          </div>
-          <div class="eyebrow">
-            <span class="eyebrow-dot"></span>
-            Beta cerrada · 1 año gratis de Myo Enterprise · 100% sin internet
-          </div>
+        <div>
+          <div class="kicker">Viste tus ideas, estampa tu realidad</div>
           <h1>
-            <span class="reveal-line"><span>Deja de cotizar al ojo.</span></span>
-            <span class="reveal-line"><span>Diseña en <span class="shimmer-text">3D</span></span></span>
-            <span class="reveal-line"><span>y protege tu margen.</span></span>
+            <span class="line"><span>Deja de cotizar al ojo.</span></span>
+            <span class="line"><span>Diseña en <span class="accent">3D</span></span></span>
+            <span class="line"><span>y protege tu margen.</span></span>
           </h1>
           <p class="hero-sub">
             Pasa de la idea al pedido en minutos sin Excel: 21 modelos 3D reales, rollo DTF de 58 cm, facturas PDF con tu marca, órdenes de trabajo + hoja DTF y CRM, 100% sin internet.
           </p>
-
           <div class="hero-cta-row">
-            <a href="#video" class="btn btn-primary btn-magnetic">Ver comercial ▶</a>
-            <a href="#beta" class="btn btn-ghost btn-magnetic">Unirme a la Beta (1 año gratis)</a>
+            <a href="#video" class="btn btn-sky">Ver comercial ▶</a>
+            <a href="#beta" class="btn btn-ghost">Beta cerrada · 1 año Enterprise gratis</a>
           </div>
-
-          <div class="store-badges" aria-label="Disponibilidad de la app">
+          <div class="store-badges" aria-label="Disponibilidad">
             <a href="#beta" class="store-badge">
               <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
                 <path fill="#4285F4" d="M3.6 2.2c-.3.3-.5.8-.5 1.4v16.8c0 .6.2 1.1.5 1.4l.1.1 9.4-9.4v-.2L3.7 2.1l-.1.1z" />
@@ -109,88 +86,35 @@
           </div>
 
           <div class="hero-metrics">
-            <div class="metric-item"><strong data-count="21">21</strong><span>Modelos 3D reales</span></div>
-            <div class="metric-item"><strong data-count="6">6</strong><span>Gratis incluidos</span></div>
-            <div class="metric-item"><strong data-count="100" data-suffix="%">100%</strong><span>Sin internet</span></div>
-            <div class="metric-item"><strong data-count="10">10</strong><span>Personas en Equipo</span></div>
+            <div class="metric"><strong data-count="21">21</strong><span>Modelos 3D</span></div>
+            <div class="metric"><strong data-count="58" data-suffix=" cm">58 cm</strong><span>Rollo DTF</span></div>
+            <div class="metric"><strong data-count="30" data-suffix="%+">30%+</strong><span>Margen base</span></div>
+            <div class="metric"><strong data-count="100" data-suffix="%">100%</strong><span>Sin internet</span></div>
           </div>
         </div>
 
-        <div class="hero-visual" aria-label="Galería automática de pantallas reales de Myo">
-          <div class="hero-halo" aria-hidden="true"></div>
-          <div class="hero-badge hb-top" aria-hidden="true">✓ 21 modelos 3D reales</div>
-          <div class="hero-badge hb-bottom" aria-hidden="true"><span class="eyebrow-dot"></span> Funciona sin internet</div>
-
-          <div class="showcase-phone" id="heroShowcase">
-            <div class="showcase-screen">
-              <div class="android-status">
-                <span>12:40</span>
-                <span class="punch-hole"></span>
-                <span>5G · 100%</span>
-              </div>
-
-              <div class="showcase-stage">
-                <div class="showcase-slide active" data-caption="Estudio 3D · Captura real">
-                  <img src="web/assets/screens/screen-mockup3d.png" alt="Pantalla real del Estudio 3D de Myo" />
-                </div>
-                <div class="showcase-slide" data-caption="Cotizador guiado · Captura real">
-                  <img src="web/assets/screens/screen-cotizar.png" alt="Pantalla real del cotizador paso a paso de Myo" />
-                </div>
-                <div class="showcase-slide" data-caption="Cobranza y PDF · Captura real">
-                  <img src="web/assets/screens/screen-historial.png" alt="Pantalla real de pedidos y cobranza de Myo" />
-                </div>
-                <div class="showcase-slide" data-caption="Marca blanca y respaldo · Captura real">
-                  <img src="web/assets/screens/screen-backup.png" alt="Pantalla real de respaldo y encabezado PDF de Myo" />
-                </div>
-              </div>
-
-              <div class="showcase-caption">
-                <div class="showcase-caption-row">
-                  <span id="showcaseCaptionText">Estudio 3D · Captura real</span>
-                  <div class="reel-dots" aria-hidden="true">
-                    <span class="reel-dot active"></span>
-                    <span class="reel-dot"></span>
-                    <span class="reel-dot"></span>
-                    <span class="reel-dot"></span>
-                  </div>
-                </div>
-                <div class="showcase-progress" aria-hidden="true">
-                  <div class="showcase-progress-fill" id="showcaseProgressFill"></div>
-                </div>
-              </div>
+        <div class="phone-stage">
+          <div class="phone-3d">
+            <div class="phone-screen">
+              <img class="reel-slide active" src="web/assets/screens/screen-mockup3d.png" alt="Estudio 3D real de Myo" />
+              <img class="reel-slide" src="web/assets/screens/screen-cotizar.png" alt="Cotizador paso a paso real de Myo" />
+              <img class="reel-slide" src="web/assets/screens/screen-documentos.png" alt="Factura PDF y Orden de Trabajo real de Myo" />
+              <img class="reel-slide" src="web/assets/screens/screen-historial.png" alt="Historial y Cobranza real de Myo" />
             </div>
           </div>
+          <div class="reel-bar" aria-hidden="true"><div class="reel-bar-fill" id="reelBarFill"></div></div>
+          <div class="phone-shadow" aria-hidden="true"></div>
         </div>
       </div>
     </section>
 
-    <!-- MARQUEE -->
-    <div class="marquee-wrap" aria-hidden="true">
-      <div class="marquee-track">
-        <span class="marquee-item"><span class="marquee-dot"></span>21 Modelos 3D Reales</span>
-        <span class="marquee-item"><span class="marquee-dot"></span>Rollo DTF 58 cm</span>
-        <span class="marquee-item"><span class="marquee-dot"></span>1 Año Gratis de Myo Enterprise (Beta)</span>
-        <span class="marquee-item"><span class="marquee-dot"></span>Tu Marca en Cada PDF</span>
-        <span class="marquee-item"><span class="marquee-dot"></span>Orden de Trabajo + Hoja DTF</span>
-        <span class="marquee-item"><span class="marquee-dot"></span>CRM y Equipo Offline</span>
-        <span class="marquee-item"><span class="marquee-dot"></span>Funciona sin Internet</span>
-        <span class="marquee-item"><span class="marquee-dot"></span>21 Modelos 3D Reales</span>
-        <span class="marquee-item"><span class="marquee-dot"></span>Rollo DTF 58 cm</span>
-        <span class="marquee-item"><span class="marquee-dot"></span>1 Año Gratis de Myo Enterprise (Beta)</span>
-        <span class="marquee-item"><span class="marquee-dot"></span>Tu Marca en Cada PDF</span>
-        <span class="marquee-item"><span class="marquee-dot"></span>Orden de Trabajo + Hoja DTF</span>
-        <span class="marquee-item"><span class="marquee-dot"></span>CRM y Equipo Offline</span>
-        <span class="marquee-item"><span class="marquee-dot"></span>Funciona sin Internet</span>
-      </div>
-    </div>
-
-    <!-- PROMOTIONAL VIDEO SHOWCASE (#video) -->
-    <section class="section" id="video">
+    <!-- PROMOTIONAL VIDEO STAGE (#video) -->
+    <section class="band band-dark" id="video" style="border-top: 1px solid rgba(208,230,253,0.12);">
       <div class="container">
         <div class="section-head center reveal">
-          <span class="section-kicker">Comercial oficial · 45 seg</span>
-          <h2>Mira Myo en acción</h2>
-          <p>De la idea al pedido en minutos: Estudio 3D, rollo DTF de 58 cm, margen protegido y taller 100% sin internet.</p>
+          <div class="kicker">Comercial oficial</div>
+          <h2>Mira Myo en acción.</h2>
+          <p>45 segundos con capturas reales del teléfono: Estudio 3D, rollo DTF de 58 cm, margen protegido y taller offline.</p>
         </div>
 
         <div class="video-shell reveal">
@@ -207,734 +131,419 @@
               </span>
             </button>
           </div>
-          <div class="video-highlights">
-            <div class="vh-item"><strong>Flujo guiado</strong><span>Sin Excel ni hojas sueltas</span></div>
-            <div class="vh-item"><strong>21 modelos 3D</strong><span>En vivo desde tu móvil</span></div>
-            <div class="vh-item"><strong>Rollo DTF 58 cm</strong><span>Margen protegido 30%+</span></div>
-            <div class="vh-item"><strong>Factura y CRM</strong><span>100% sin internet</span></div>
+          <div class="video-pillars">
+            <div class="vp-item"><strong>Flujo guiado</strong><span>Sin Excel ni hojas sueltas</span></div>
+            <div class="vp-item"><strong>21 modelos 3D</strong><span>En vivo desde tu móvil</span></div>
+            <div class="vp-item"><strong>Rollo DTF 58 cm</strong><span>Margen protegido 30%+</span></div>
+            <div class="vp-item"><strong>Factura y CRM</strong><span>100% sin internet</span></div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- QUÉ ES MYO Y QUIÉNES SOMOS (#nosotros) -->
-    <section class="section" id="nosotros">
+    <!-- ACT 1: ESTUDIO 3D EN VIVO + 21 MODELS (#catalogo) -->
+    <section class="band band-dark" id="catalogo" style="border-top: 1px solid rgba(208,230,253,0.12);">
       <div class="container">
-        <div class="about-grid reveal">
-          <div class="about-brand-card">
-            <img src="web/assets/logo-mark.png" alt="Logo oficial de Myo" class="about-logo-mark" />
-            <img src="web/assets/logo-wordmark.png" alt="Myo" class="about-logo-wordmark" />
-            <span class="about-tagline">Viste tus ideas, estampa tu realidad</span>
-            <div class="about-badges">
-              <span class="about-badge">Hecha para emprendedores</span>
-              <span class="about-badge">100% sin internet</span>
-              <span class="about-badge">Android</span>
+        <div class="split-act reveal">
+          <div class="split-copy">
+            <div class="kicker">Estudio 3D en vivo</div>
+            <h2>Muestra tus diseños<br />en 21 modelos 3D.</h2>
+            <div class="accent-rule"></div>
+            <p>Gira cada prenda 360° en tiempo real, prueba colores y zonas de estampado y cierra pedidos en minutos directo desde tu teléfono.</p>
+          </div>
+          <div class="phone-stage">
+            <div class="phone-3d">
+              <div class="phone-screen">
+                <img src="web/assets/screens/screen-mockup3d.png" alt="Pantalla real del Estudio 3D de Myo" loading="lazy" />
+              </div>
             </div>
+            <div class="phone-shadow" aria-hidden="true"></div>
           </div>
-          <div class="about-cards">
-            <article class="about-card">
-              <div class="section-kicker">Qué es Myo</div>
-              <h3>Tu taller y tu estudio de marca en el bolsillo</h3>
-              <p>
-                Myo reúne en una sola app lo que antes necesitaba hojas de cálculo, programas pesados y notas sueltas: visualización en 3D de prendas y objetos, cotizador con tus costos reales, presupuestos en PDF con tu marca y seguimiento de pedidos y clientes.
-              </p>
-            </article>
-            <article class="about-card">
-              <div class="section-kicker">Quiénes somos</div>
-              <h3>Un proyecto creado desde el mundo del diseño y el estampado</h3>
-              <p>
-                Detrás de Myo está <strong>Manuel Matos</strong>, diseñador y desarrollador independiente enfocado en crear herramientas claras, rápidas y accesibles para quienes construyen su propia marca de ropa, sublimación o estampado en Latinoamérica.
-              </p>
-            </article>
-          </div>
+        </div>
+
+        <div class="cat-tabs reveal" role="tablist" aria-label="Filtrar modelos 3D">
+          <button type="button" class="cat-tab active" data-cat-filter="all">Todos (21)</button>
+          <button type="button" class="cat-tab" data-cat-filter="free">Gratis (6)</button>
+          <button type="button" class="cat-tab" data-cat-filter="pro">PRO+ (15)</button>
+          <button type="button" class="cat-tab" data-cat-filter="men">Hombre (9)</button>
+          <button type="button" class="cat-tab" data-cat-filter="women">Mujer (7)</button>
+          <button type="button" class="cat-tab" data-cat-filter="objects">Objetos (5)</button>
+        </div>
+
+        <div class="catalog-grid reveal">
+          <article class="model-card" data-tier="free" data-group="men"><div class="model-img"><img src="web/assets/catalog/short.png" alt="Manga Corta Hombre" loading="lazy" /></div><h4>Manga Corta (H)</h4><span class="model-meta is-free">Gratis · Cuerpo y mangas</span></article>
+          <article class="model-card" data-tier="free" data-group="men"><div class="model-img"><img src="web/assets/catalog/long.png" alt="Manga Larga Hombre" loading="lazy" /></div><h4>Manga Larga (H)</h4><span class="model-meta is-free">Gratis · Puños y cuello</span></article>
+          <article class="model-card" data-tier="free" data-group="women"><div class="model-img"><img src="web/assets/catalog/short_f.png" alt="Manga Corta Mujer" loading="lazy" /></div><h4>Manga Corta (M)</h4><span class="model-meta is-free">Gratis · Cuerpo y mangas</span></article>
+          <article class="model-card" data-tier="free" data-group="women"><div class="model-img"><img src="web/assets/catalog/long_f.png" alt="Manga Larga Mujer" loading="lazy" /></div><h4>Manga Larga (M)</h4><span class="model-meta is-free">Gratis · Puños y cuello</span></article>
+          <article class="model-card" data-tier="free" data-group="objects"><div class="model-img"><img src="web/assets/catalog/cap.png" alt="Gorra Clásica" loading="lazy" /></div><h4>Gorra Clásica</h4><span class="model-meta is-free">Gratis · Corona y visera</span></article>
+          <article class="model-card" data-tier="free" data-group="objects"><div class="model-img"><img src="web/assets/catalog/mug.png" alt="Taza Cerámica" loading="lazy" /></div><h4>Taza Cerámica</h4><span class="model-meta is-free">Gratis · Exterior y asa</span></article>
+
+          <article class="model-card" data-tier="pro" data-group="men"><div class="model-img"><img src="web/assets/catalog/hoodie.png" alt="Hoodie" loading="lazy" /></div><h4>Hoodie</h4><span class="model-meta">PRO+ · Capucha y bolsillo</span></article>
+          <article class="model-card" data-tier="pro" data-group="men"><div class="model-img"><img src="web/assets/catalog/jacket.png" alt="Chaqueta Cierre" loading="lazy" /></div><h4>Chaqueta Cierre</h4><span class="model-meta">PRO+ · Cuerpo y cierre</span></article>
+          <article class="model-card" data-tier="pro" data-group="men"><div class="model-img"><img src="web/assets/catalog/oversized.png" alt="Oversized" loading="lazy" /></div><h4>Oversized</h4><span class="model-meta">PRO+ · Cuerpo y mangas</span></article>
+          <article class="model-card" data-tier="pro" data-group="men"><div class="model-img"><img src="web/assets/catalog/polo.png" alt="Polo Hombre" loading="lazy" /></div><h4>Polo (H)</h4><span class="model-meta">PRO+ · Cuello y mangas</span></article>
+          <article class="model-card" data-tier="pro" data-group="men"><div class="model-img"><img src="web/assets/catalog/crewneck.png" alt="Suéter Hombre" loading="lazy" /></div><h4>Suéter (H)</h4><span class="model-meta">PRO+ · Puños y pretina</span></article>
+          <article class="model-card" data-tier="pro" data-group="men"><div class="model-img"><img src="web/assets/catalog/jersey.png" alt="Jersey Hombre" loading="lazy" /></div><h4>Jersey (H)</h4><span class="model-meta">PRO+ · Deportivo</span></article>
+          <article class="model-card" data-tier="pro" data-group="men"><div class="model-img"><img src="web/assets/catalog/tank.png" alt="Sin Mangas Hombre" loading="lazy" /></div><h4>Sin Mangas (H)</h4><span class="model-meta">PRO+ · Cuerpo y cuello</span></article>
+          <article class="model-card" data-tier="pro" data-group="women"><div class="model-img"><img src="web/assets/catalog/polo_f.png" alt="Polo Mujer" loading="lazy" /></div><h4>Polo (M)</h4><span class="model-meta">PRO+ · Cuello y mangas</span></article>
+          <article class="model-card" data-tier="pro" data-group="women"><div class="model-img"><img src="web/assets/catalog/crewneck_f.png" alt="Suéter Mujer" loading="lazy" /></div><h4>Suéter (M)</h4><span class="model-meta">PRO+ · Puños y pretina</span></article>
+          <article class="model-card" data-tier="pro" data-group="women"><div class="model-img"><img src="web/assets/catalog/crop.png" alt="Crop Top" loading="lazy" /></div><h4>Crop Top (M)</h4><span class="model-meta">PRO+ · Cuerpo y cuello</span></article>
+          <article class="model-card" data-tier="pro" data-group="women"><div class="model-img"><img src="web/assets/catalog/jersey_f.png" alt="Jersey Mujer" loading="lazy" /></div><h4>Jersey (M)</h4><span class="model-meta">PRO+ · Deportivo</span></article>
+          <article class="model-card" data-tier="pro" data-group="women"><div class="model-img"><img src="web/assets/catalog/tank_f.png" alt="Sin Mangas Mujer" loading="lazy" /></div><h4>Sin Mangas (M)</h4><span class="model-meta">PRO+ · Cuerpo y cuello</span></article>
+          <article class="model-card" data-tier="pro" data-group="objects"><div class="model-img"><img src="web/assets/catalog/totebag.png" alt="Tote Bag" loading="lazy" /></div><h4>Tote Bag</h4><span class="model-meta">PRO+ · Bolso y asas</span></article>
+          <article class="model-card" data-tier="pro" data-group="objects"><div class="model-img"><img src="web/assets/catalog/bottle.png" alt="Botella Deportiva" loading="lazy" /></div><h4>Botella Deportiva</h4><span class="model-meta">PRO+ · Cuerpo y tapa</span></article>
+          <article class="model-card" data-tier="pro" data-group="objects"><div class="model-img"><img src="web/assets/catalog/phonecase.png" alt="Funda de Teléfono" loading="lazy" /></div><h4>Funda de Teléfono</h4><span class="model-meta">PRO+ · Espalda y borde</span></article>
         </div>
       </div>
     </section>
 
-    <!-- PERSONA BY PLAN (#perfiles) -->
-    <section class="section" id="perfiles">
+    <!-- ACT 2: PRECIO Y RENTABILIDAD (CREAM LIGHT MODE + LIVE DTF PRINTER) -->
+    <section class="band band-cream" id="rentabilidad">
       <div class="container">
-        <div class="section-head center reveal">
-          <span class="section-kicker">Un plan para cada etapa</span>
-          <h2>De tus primeros pedidos a tu propio taller</h2>
-          <p>Elige tu etapa y mira cómo te acompaña Myo.</p>
-        </div>
+        <div class="split-act reverse reveal">
+          <div class="phone-stage">
+            <div class="phone-3d">
+              <div class="phone-screen">
+                <img src="web/assets/screens/screen-cotizar.png" alt="Cotizador paso a paso real de Myo" loading="lazy" />
+              </div>
+            </div>
+            <div class="phone-shadow" aria-hidden="true"></div>
+          </div>
 
-        <div class="segments-grid">
-          <article class="segment-card seg-starter glow-card reveal">
-            <div class="seg-visual" aria-hidden="true">
-              <div class="seg-pair">
-                <img src="web/assets/catalog/short.png" alt="" class="seg-render" />
-                <img src="web/assets/catalog/cap.png" alt="" class="seg-render seg-render-sm" />
-              </div>
-              <span class="seg-chip">6 modelos gratis</span>
-            </div>
-            <div class="seg-body">
-              <div class="seg-top">
-                <span class="seg-stage">01 · Primeros pasos</span>
-                <span class="seg-plan-pill">GRATUITO · $0</span>
-              </div>
-              <h3>Emprendedor que empieza</h3>
-              <p class="seg-desc">Cotiza sin adivinar y cierra tus primeras ventas por redes.</p>
-              <div class="chip-list">
-                <span class="chip">Cotizador rápido</span>
-                <span class="chip">6 modelos 3D</span>
-                <span class="chip">Orden PDF gratis</span>
-              </div>
-              <a href="#planes" class="seg-link">Ver Plan Gratuito <span>→</span></a>
-            </div>
-          </article>
+          <div class="split-copy">
+            <div class="kicker">Precio y rentabilidad</div>
+            <h2>Aprovecha cada cm<br />y protege tu margen.</h2>
+            <div class="accent-rule"></div>
+            <p>Renders 3D por talla, costos reales, IVA y tasa cambiaria siempre al día.</p>
 
-          <article class="segment-card seg-pro glow-card reveal" data-delay="1">
-            <div class="seg-visual" aria-hidden="true">
-              <div class="seg-trio">
-                <img src="web/assets/catalog/mug.png" alt="" class="seg-render seg-render-sm" />
-                <img src="web/assets/catalog/hoodie.png" alt="" class="seg-render seg-render-lg" />
-                <img src="web/assets/catalog/oversized.png" alt="" class="seg-render seg-render-sm" />
+            <div class="machine-row">
+              <!-- Live Animated SVG DTF Printer 58 cm -->
+              <div class="dtf-printer-pod" aria-label="Animación de impresora DTF de 58 cm">
+                <svg width="224" height="206" viewBox="0 0 224 206">
+                  <defs>
+                    <clipPath id="webFilmClip"><rect x="40" y="96" width="144" height="96" rx="3" /></clipPath>
+                  </defs>
+                  <rect x="30" y="92" width="10" height="88" rx="3" fill="#233578" />
+                  <rect x="184" y="92" width="10" height="88" rx="3" fill="#233578" />
+                  <rect x="20" y="176" width="30" height="7" rx="3.5" fill="#162661" />
+                  <rect x="174" y="176" width="30" height="7" rx="3.5" fill="#162661" />
+                  <rect x="36" y="14" width="152" height="16" rx="8" fill="#D8CEBF" stroke="#162661" stroke-width="2" />
+                  <rect x="16" y="26" width="192" height="74" rx="12" fill="#162661" />
+                  <rect x="16" y="26" width="192" height="16" rx="8" fill="#243A8A" />
+                  <circle class="led-pulse" cx="36" cy="36" r="4" fill="#D0E6FD" />
+                  <circle cx="154" cy="36" r="3" fill="#38BDF8" />
+                  <circle cx="164" cy="36" r="3" fill="#EC4899" />
+                  <circle cx="174" cy="36" r="3" fill="#FACC15" />
+                  <circle cx="184" cy="36" r="3" fill="#0B1438" stroke="#fff" stroke-width="0.6" />
+                  <circle cx="194" cy="36" r="3" fill="#FFFFFF" />
+                  <rect x="32" y="48" width="160" height="36" rx="6" fill="#0B1438" stroke="#D0E6FD" stroke-width="1.2" stroke-opacity="0.4" />
+                  <rect x="36" y="61" width="152" height="4" rx="2" fill="rgba(208,230,253,0.28)" />
+                  <g class="printhead">
+                    <rect x="0" y="52" width="34" height="24" rx="4" fill="#D0E6FD" />
+                    <rect x="6" y="56" width="22" height="8" rx="2" fill="#162661" />
+                    <rect x="12" y="76" width="10" height="5" rx="1" fill="#FFFFFF" />
+                  </g>
+                  <rect x="34" y="92" width="156" height="6" rx="2" fill="#08102C" />
+                  <g clip-path="url(#webFilmClip)">
+                    <rect x="42" y="96" width="140" height="94" fill="#FFFFFF" stroke="#162661" stroke-width="1.5" />
+                    <g class="film-scroll">
+                      <g transform="translate(0, 0)">
+                        <rect x="54" y="104" width="32" height="24" rx="4" fill="#162661" />
+                        <path d="M60 122 L65 111 L70 118 L75 111 L80 122" stroke="#D0E6FD" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+                        <circle cx="112" cy="116" r="11" fill="#D0E6FD" stroke="#162661" stroke-width="1.6" />
+                        <rect x="136" y="106" width="34" height="20" rx="3" fill="#F1E4D1" stroke="#162661" stroke-width="1.4" />
+                      </g>
+                      <g transform="translate(0, 36)">
+                        <rect x="54" y="104" width="32" height="24" rx="4" fill="#162661" />
+                        <path d="M60 122 L65 111 L70 118 L75 111 L80 122" stroke="#D0E6FD" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+                        <circle cx="112" cy="116" r="11" fill="#D0E6FD" stroke="#162661" stroke-width="1.6" />
+                        <rect x="136" y="106" width="34" height="20" rx="3" fill="#F1E4D1" stroke="#162661" stroke-width="1.4" />
+                      </g>
+                      <g transform="translate(0, 72)">
+                        <rect x="54" y="104" width="32" height="24" rx="4" fill="#162661" />
+                        <path d="M60 122 L65 111 L70 118 L75 111 L80 122" stroke="#D0E6FD" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+                        <circle cx="112" cy="116" r="11" fill="#D0E6FD" stroke="#162661" stroke-width="1.6" />
+                        <rect x="136" y="106" width="34" height="20" rx="3" fill="#F1E4D1" stroke="#162661" stroke-width="1.4" />
+                      </g>
+                      <g transform="translate(0, 108)">
+                        <rect x="54" y="104" width="32" height="24" rx="4" fill="#162661" />
+                        <path d="M60 122 L65 111 L70 118 L75 111 L80 122" stroke="#D0E6FD" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+                        <circle cx="112" cy="116" r="11" fill="#D0E6FD" stroke="#162661" stroke-width="1.6" />
+                        <rect x="136" y="106" width="34" height="20" rx="3" fill="#F1E4D1" stroke="#162661" stroke-width="1.4" />
+                      </g>
+                    </g>
+                  </g>
+                  <line x1="42" y1="198" x2="182" y2="198" stroke="#162661" stroke-width="1.5" />
+                  <line x1="42" y1="194" x2="42" y2="202" stroke="#162661" stroke-width="1.5" />
+                  <line x1="182" y1="194" x2="182" y2="202" stroke="#162661" stroke-width="1.5" />
+                  <rect x="92" y="191" width="40" height="14" rx="3" fill="#F1E4D1" />
+                  <text x="112" y="201" text-anchor="middle" fill="#162661" font-size="10" font-weight="800">58 cm</text>
+                </svg>
+                <span class="pod-label">Impresora DTF · 58 cm</span>
               </div>
-              <span class="seg-chip">21 modelos · Tu logo</span>
-            </div>
-            <div class="seg-body">
-              <div class="seg-top">
-                <span class="seg-stage">02 · Marca propia</span>
-                <span class="seg-plan-pill">MYO PRO · $3.99/mes</span>
-              </div>
-              <h3>Marca Propia</h3>
-              <p class="seg-desc">Luce profesional con tu propia marca en cada propuesta.</p>
-              <div class="chip-list">
-                <span class="chip">21 modelos 3D</span>
-                <span class="chip">Tu logo y colores</span>
-                <span class="chip">Agenda y respaldo</span>
-              </div>
-              <a href="#planes" class="seg-link">Ver Myo PRO <span>→</span></a>
-            </div>
-          </article>
 
-          <article class="segment-card seg-studio glow-card reveal">
-            <div class="seg-visual" aria-hidden="true">
-              <div class="seg-pair">
-                <img src="web/assets/catalog/jacket.png" alt="" class="seg-render" />
-                <img src="web/assets/catalog/totebag.png" alt="" class="seg-render seg-render-sm" />
-              </div>
-              <span class="seg-chip">Lienzo manual · Auditoría</span>
-            </div>
-            <div class="seg-body">
-              <div class="seg-top">
-                <span class="seg-stage">03 · Producción constante</span>
-                <span class="seg-plan-pill">MYO STUDIO · $8.99/mes</span>
-              </div>
-              <h3>Taller Independiente</h3>
-              <p class="seg-desc">Aprovecha cada centímetro de material y controla tu rentabilidad.</p>
-              <div class="chip-list">
-                <span class="chip">Acomodo manual</span>
-                <span class="chip">Catálogos PDF</span>
-                <span class="chip">Auditoría real</span>
-              </div>
-              <a href="#planes" class="seg-link">Ver Myo STUDIO <span>→</span></a>
-            </div>
-          </article>
-
-          <article class="segment-card seg-enterprise glow-card reveal" data-delay="1">
-            <div class="seg-visual" aria-hidden="true">
-              <div class="seg-hub-box">
-                <div class="stm-hub">Dueño · WiFi / QR</div>
-                <div class="stm-roles">
-                  <span>Taller</span>
-                  <span>Diseño</span>
-                  <span>Delivery</span>
-                  <span>Mostrador</span>
+              <div class="metrics-panel">
+                <div class="metrics-trio">
+                  <div><strong data-count="58" data-suffix=" cm">58 cm</strong><span>Ancho DTF</span></div>
+                  <div><strong data-count="30" data-suffix="%+">30%+</strong><span>Margen</span></div>
+                  <div><strong>USD · EUR · Bs</strong><span>Tasa en vivo</span></div>
+                </div>
+                <div>
+                  <div class="margin-bar-track"><div class="margin-bar-fill" id="marginBarFill"></div></div>
+                  <div class="margin-bar-note">Rentabilidad del pedido protegida</div>
                 </div>
               </div>
-              <span class="seg-chip">Hasta 10 incluidos</span>
             </div>
-            <div class="seg-body">
-              <div class="seg-top">
-                <span class="seg-stage">04 · Operación con equipo</span>
-                <span class="seg-plan-pill">ENTERPRISE · $29.99/mes</span>
-              </div>
-              <h3>Taller con Equipo</h3>
-              <p class="seg-desc">Delega pedidos por WiFi sin exponer tus costos ni pagar cuentas extra.</p>
-              <div class="chip-list">
-                <span class="chip">10 trabajadores</span>
-                <span class="chip">Banco Compartido</span>
-                <span class="chip">Nómina, pagos y adelantos</span>
-              </div>
-              <a href="#planes" class="seg-link">Ver Myo ENTERPRISE <span>→</span></a>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- 21 REAL 3D MODELS CATALOG (#catalogo) -->
-    <section class="section" id="catalogo">
-      <div class="container">
-        <div class="section-head center reveal">
-          <span class="section-kicker">Catálogo 3D incluido</span>
-          <h2>Mira qué modelos trae cada plan</h2>
-          <p>6 modelos incluidos gratis desde el primer día y 15 exclusivos en PRO, STUDIO y ENTERPRISE.</p>
-        </div>
-
-        <div class="catalog-filters reveal" role="group" aria-label="Filtrar modelos 3D">
-          <button type="button" class="cat-btn active" data-cat-filter="all">Todos (21)</button>
-          <button type="button" class="cat-btn cat-btn-free" data-cat-filter="free">Gratis (6)</button>
-          <button type="button" class="cat-btn cat-btn-pro" data-cat-filter="pro">PRO / Pago (15)</button>
-          <button type="button" class="cat-btn" data-cat-filter="men">Hombre (9)</button>
-          <button type="button" class="cat-btn" data-cat-filter="women">Mujer (7)</button>
-          <button type="button" class="cat-btn" data-cat-filter="objects">Objetos y POP (5)</button>
-        </div>
-
-        <div class="catalog-grid reveal" id="catalogGrid">
-          <!-- 6 FREE MODELS -->
-          <article class="model-card" data-tier="free" data-group="men">
-            <span class="tier-pill free">GRATIS</span>
-            <div class="model-img-wrap"><img src="web/assets/catalog/short.png" alt="Camisa Manga Corta Hombre 3D" loading="lazy" /></div>
-            <h4>Manga Corta (H)</h4>
-            <span class="model-zones">Cuerpo · Mangas · Cuello</span>
-          </article>
-          <article class="model-card" data-tier="free" data-group="men">
-            <span class="tier-pill free">GRATIS</span>
-            <div class="model-img-wrap"><img src="web/assets/catalog/long.png" alt="Camisa Manga Larga Hombre 3D" loading="lazy" /></div>
-            <h4>Manga Larga (H)</h4>
-            <span class="model-zones">Cuerpo · Mangas · Puños · Cuello</span>
-          </article>
-          <article class="model-card" data-tier="free" data-group="women">
-            <span class="tier-pill free">GRATIS</span>
-            <div class="model-img-wrap"><img src="web/assets/catalog/short_f.png" alt="Camisa Manga Corta Mujer 3D" loading="lazy" /></div>
-            <h4>Manga Corta (M)</h4>
-            <span class="model-zones">Cuerpo · Mangas · Cuello</span>
-          </article>
-          <article class="model-card" data-tier="free" data-group="women">
-            <span class="tier-pill free">GRATIS</span>
-            <div class="model-img-wrap"><img src="web/assets/catalog/long_f.png" alt="Camisa Manga Larga Mujer 3D" loading="lazy" /></div>
-            <h4>Manga Larga (M)</h4>
-            <span class="model-zones">Cuerpo · Mangas · Puños · Cuello</span>
-          </article>
-          <article class="model-card" data-tier="free" data-group="objects">
-            <span class="tier-pill free">GRATIS</span>
-            <div class="model-img-wrap"><img src="web/assets/catalog/cap.png" alt="Gorra 3D" loading="lazy" /></div>
-            <h4>Gorra Clásica</h4>
-            <span class="model-zones">Corona · Visera · Botón</span>
-          </article>
-          <article class="model-card" data-tier="free" data-group="objects">
-            <span class="tier-pill free">GRATIS</span>
-            <div class="model-img-wrap"><img src="web/assets/catalog/mug.png" alt="Taza 3D" loading="lazy" /></div>
-            <h4>Taza Cerámica</h4>
-            <span class="model-zones">Exterior · Asa · Interior</span>
-          </article>
-
-          <!-- 15 PRO / PAID MODELS -->
-          <article class="model-card" data-tier="pro" data-group="men">
-            <span class="tier-pill pro">PRO+</span>
-            <div class="model-img-wrap"><img src="web/assets/catalog/hoodie.png" alt="Hoodie con Capucha 3D" loading="lazy" /></div>
-            <h4>Hoodie</h4>
-            <span class="model-zones">Cuerpo · Capucha · Mangas · Bolsillo</span>
-          </article>
-          <article class="model-card" data-tier="pro" data-group="men">
-            <span class="tier-pill pro">PRO+</span>
-            <div class="model-img-wrap"><img src="web/assets/catalog/jacket.png" alt="Chaqueta con Cierre 3D" loading="lazy" /></div>
-            <h4>Chaqueta Cierre</h4>
-            <span class="model-zones">Cuerpo · Mangas · Cuello · Cierre</span>
-          </article>
-          <article class="model-card" data-tier="pro" data-group="men">
-            <span class="tier-pill pro">PRO+</span>
-            <div class="model-img-wrap"><img src="web/assets/catalog/oversized.png" alt="Camisa Oversized 3D" loading="lazy" /></div>
-            <h4>Oversized</h4>
-            <span class="model-zones">Cuerpo · Mangas · Cuello</span>
-          </article>
-          <article class="model-card" data-tier="pro" data-group="men">
-            <span class="tier-pill pro">PRO+</span>
-            <div class="model-img-wrap"><img src="web/assets/catalog/polo.png" alt="Polo Hombre 3D" loading="lazy" /></div>
-            <h4>Polo (H)</h4>
-            <span class="model-zones">Cuerpo · Mangas · Cuello</span>
-          </article>
-          <article class="model-card" data-tier="pro" data-group="men">
-            <span class="tier-pill pro">PRO+</span>
-            <div class="model-img-wrap"><img src="web/assets/catalog/crewneck.png" alt="Suéter Hombre 3D" loading="lazy" /></div>
-            <h4>Suéter (H)</h4>
-            <span class="model-zones">Cuerpo · Mangas · Puños · Pretina</span>
-          </article>
-          <article class="model-card" data-tier="pro" data-group="men">
-            <span class="tier-pill pro">PRO+</span>
-            <div class="model-img-wrap"><img src="web/assets/catalog/jersey.png" alt="Jersey Deportivo Hombre 3D" loading="lazy" /></div>
-            <h4>Jersey (H)</h4>
-            <span class="model-zones">Cuerpo · Mangas · Cuello</span>
-          </article>
-          <article class="model-card" data-tier="pro" data-group="men">
-            <span class="tier-pill pro">PRO+</span>
-            <div class="model-img-wrap"><img src="web/assets/catalog/tank.png" alt="Sin Mangas Hombre 3D" loading="lazy" /></div>
-            <h4>Sin Mangas (H)</h4>
-            <span class="model-zones">Cuerpo · Cuello</span>
-          </article>
-          <article class="model-card" data-tier="pro" data-group="women">
-            <span class="tier-pill pro">PRO+</span>
-            <div class="model-img-wrap"><img src="web/assets/catalog/polo_f.png" alt="Polo Mujer 3D" loading="lazy" /></div>
-            <h4>Polo (M)</h4>
-            <span class="model-zones">Cuerpo · Mangas · Cuello</span>
-          </article>
-          <article class="model-card" data-tier="pro" data-group="women">
-            <span class="tier-pill pro">PRO+</span>
-            <div class="model-img-wrap"><img src="web/assets/catalog/crewneck_f.png" alt="Suéter Mujer 3D" loading="lazy" /></div>
-            <h4>Suéter (M)</h4>
-            <span class="model-zones">Cuerpo · Mangas · Puños · Pretina</span>
-          </article>
-          <article class="model-card" data-tier="pro" data-group="women">
-            <span class="tier-pill pro">PRO+</span>
-            <div class="model-img-wrap"><img src="web/assets/catalog/crop.png" alt="Crop Top 3D" loading="lazy" /></div>
-            <h4>Crop Top (M)</h4>
-            <span class="model-zones">Cuerpo · Mangas · Cuello</span>
-          </article>
-          <article class="model-card" data-tier="pro" data-group="women">
-            <span class="tier-pill pro">PRO+</span>
-            <div class="model-img-wrap"><img src="web/assets/catalog/jersey_f.png" alt="Jersey Deportivo Mujer 3D" loading="lazy" /></div>
-            <h4>Jersey (M)</h4>
-            <span class="model-zones">Cuerpo · Mangas · Cuello</span>
-          </article>
-          <article class="model-card" data-tier="pro" data-group="women">
-            <span class="tier-pill pro">PRO+</span>
-            <div class="model-img-wrap"><img src="web/assets/catalog/tank_f.png" alt="Sin Mangas Mujer 3D" loading="lazy" /></div>
-            <h4>Sin Mangas (M)</h4>
-            <span class="model-zones">Cuerpo · Cuello</span>
-          </article>
-          <article class="model-card" data-tier="pro" data-group="objects">
-            <span class="tier-pill pro">PRO+</span>
-            <div class="model-img-wrap"><img src="web/assets/catalog/totebag.png" alt="Tote Bag 3D" loading="lazy" /></div>
-            <h4>Tote Bag</h4>
-            <span class="model-zones">Bolso · Asas</span>
-          </article>
-          <article class="model-card" data-tier="pro" data-group="objects">
-            <span class="tier-pill pro">PRO+</span>
-            <div class="model-img-wrap"><img src="web/assets/catalog/bottle.png" alt="Botella Deportiva 3D" loading="lazy" /></div>
-            <h4>Botella Deportiva</h4>
-            <span class="model-zones">Cuerpo · Tapa metálica</span>
-          </article>
-          <article class="model-card" data-tier="pro" data-group="objects">
-            <span class="tier-pill pro">PRO+</span>
-            <div class="model-img-wrap"><img src="web/assets/catalog/phonecase.png" alt="Funda de Teléfono 3D" loading="lazy" /></div>
-            <h4>Funda de Teléfono</h4>
-            <span class="model-zones">Espalda · Borde</span>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- REAL APP GALLERY (#galeria) -->
-    <section class="section" id="galeria">
-      <div class="container">
-        <div class="section-head center reveal">
-          <span class="section-kicker">Capturas reales de la app</span>
-          <h2>Así se ve Myo por dentro</h2>
-          <p>Pantallas reales tomadas directo desde el teléfono.</p>
-        </div>
-
-        <div class="gallery-grid">
-          <article class="screen-card glow-card reveal">
-            <div class="screen-card-head">
-              <span class="screen-tag">Estudio 3D</span>
-              <h3>Estudio de Mockups 3D</h3>
-            </div>
-            <div class="screen-shot-wrap">
-              <img src="web/assets/screens/screen-mockup3d.png" alt="Captura real del Estudio de Mockups 3D en Myo" loading="lazy" />
-            </div>
-            <div class="legend-pills">
-              <span class="legend-pill"><span class="leg-num n1">1</span>Vista 360°</span>
-              <span class="legend-pill"><span class="leg-num n2">2</span>Lienzo sincronizado</span>
-              <span class="legend-pill"><span class="leg-num n3">3</span>Color, texto y capas</span>
-            </div>
-          </article>
-
-          <article class="screen-card glow-card reveal" data-delay="1">
-            <div class="screen-card-head">
-              <span class="screen-tag">Inicio</span>
-              <h3>Panel de Balance</h3>
-            </div>
-            <div class="screen-shot-wrap">
-              <img src="web/assets/screens/screen-balance.png" alt="Captura real del Panel de Balance y Ganancias en Myo" loading="lazy" />
-            </div>
-            <div class="legend-pills">
-              <span class="legend-pill"><span class="leg-num n1">1</span>Ganancia y ventas</span>
-              <span class="legend-pill"><span class="leg-num n2">2</span>USD · EUR · Bs</span>
-              <span class="legend-pill"><span class="leg-num n3">3</span>Modo Privacidad</span>
-            </div>
-          </article>
-
-          <article class="screen-card glow-card reveal">
-            <div class="screen-card-head">
-              <span class="screen-tag">Cotizar</span>
-              <h3>Cotizador Guiado</h3>
-            </div>
-            <div class="screen-shot-wrap">
-              <img src="web/assets/screens/screen-cotizar.png" alt="Captura real del Cotizador Paso a Paso en Myo" loading="lazy" />
-            </div>
-            <div class="legend-pills">
-              <span class="legend-pill"><span class="leg-num n1">1</span>Pasos claros</span>
-              <span class="legend-pill"><span class="leg-num n2">2</span>Textil, gorra y taza</span>
-              <span class="legend-pill"><span class="leg-num n3">3</span>Medidas en cm</span>
-            </div>
-          </article>
-
-          <article class="screen-card glow-card reveal" data-delay="1">
-            <div class="screen-card-head">
-              <span class="screen-tag">Producción</span>
-              <h3>Acomodo del Lienzo</h3>
-            </div>
-            <div class="screen-shot-wrap">
-              <img src="web/assets/screens/screen-lienzo.png" alt="Captura real del acomodo de lienzo en Myo" loading="lazy" />
-            </div>
-            <div class="legend-pills">
-              <span class="legend-pill"><span class="leg-num n1">1</span>Separación exacta</span>
-              <span class="legend-pill"><span class="leg-num n2">2</span>Metros al instante</span>
-              <span class="legend-pill"><span class="leg-num n3">3</span>Auto o manual</span>
-            </div>
-          </article>
-
-          <article class="screen-card glow-card reveal">
-            <div class="screen-card-head">
-              <span class="screen-tag">Historial</span>
-              <h3>Pedidos y Cobranza</h3>
-            </div>
-            <div class="screen-shot-wrap">
-              <img src="web/assets/screens/screen-historial.png" alt="Captura real de Pedidos y Cobranza en Myo" loading="lazy" />
-            </div>
-            <div class="legend-pills">
-              <span class="legend-pill"><span class="leg-num n1">1</span>Estados claros</span>
-              <span class="legend-pill"><span class="leg-num n2">2</span>Abonos rápidos</span>
-              <span class="legend-pill"><span class="leg-num n3">3</span>Factura PDF</span>
-            </div>
-          </article>
-
-          <article class="screen-card glow-card reveal" data-delay="1">
-            <div class="screen-card-head">
-              <span class="screen-tag">Ajustes</span>
-              <h3>Respaldo y tu Marca</h3>
-            </div>
-            <div class="screen-shot-wrap">
-              <img src="web/assets/screens/screen-backup.png" alt="Captura real de Respaldo y Marca Propia en Myo" loading="lazy" />
-            </div>
-            <div class="legend-pills">
-              <span class="legend-pill"><span class="leg-num n1">1</span>Copia segura</span>
-              <span class="legend-pill"><span class="leg-num n2">2</span>Restaura en segundos</span>
-              <span class="legend-pill"><span class="leg-num n3">3</span>PDF con tu logo</span>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- PDF DOCUMENTS SHOWCASE (#documentos) -->
-    <section class="section" id="documentos">
-      <div class="container">
-        <div class="section-head center reveal">
-          <span class="section-kicker">Documentos listos para enviar</span>
-          <h2>Lo que entregas a tu cliente y a producción</h2>
-          <p>Dos hojas profesionales generadas en un toque desde el mismo pedido.</p>
-        </div>
-
-        <div class="docs-grid reveal">
-          <article class="doc-paper doc-brand">
-            <div class="doc-top-bar">
-              <div>
-                <div class="doc-kicker">TU MARCA · PRESUPUESTO #084</div>
-                <h3>Cliente: Club Norte</h3>
-              </div>
-              <span class="doc-tier-pill gold">PRO</span>
-            </div>
-            <table class="doc-table">
-              <thead><tr><th>Producto</th><th>Cant.</th><th>Unit.</th><th>Total</th></tr></thead>
-              <tbody>
-                <tr><td>Hoodie Azul / Crema</td><td>20</td><td>$30.75</td><td><strong>$615.00</strong></td></tr>
-                <tr><td>Estampado Frente + Espalda</td><td>20</td><td>Incluido</td><td>—</td></tr>
-              </tbody>
-            </table>
-            <div class="doc-total-row">
-              <span>Referencia en Bs al cambio</span>
-              <strong>Total: $615.00 USD</strong>
-            </div>
-            <div class="doc-foot-note">Personalizable con tu logo, nombre y colores de marca</div>
-          </article>
-
-          <article class="doc-paper doc-work">
-            <div class="doc-top-bar">
-              <div>
-                <div class="doc-kicker">ORDEN DE TRABAJO #084</div>
-                <h3>Sin costos ni precios internos</h3>
-              </div>
-              <span class="doc-tier-pill emerald">GRATIS</span>
-            </div>
-            <div class="doc-work-body">
-              <img src="web/assets/catalog/hoodie.png" alt="Vista previa Hoodie en Orden de Trabajo" class="doc-thumb" loading="lazy" />
-              <div class="doc-specs">
-                <div><strong>Frente:</strong> <span class="mono">22 × 18 cm</span></div>
-                <div><strong>Espalda:</strong> <span class="mono">28 × 34 cm</span></div>
-                <div class="doc-sizes"><span>S:4</span><span>M:8</span><span>L:6</span><span>XL:2</span></div>
-              </div>
-            </div>
-            <div class="doc-qc-row">
-              <span>✓ Tallas</span>
-              <span>✓ Medidas</span>
-              <span>✓ Planchado</span>
-              <span>✓ Empaque</span>
-            </div>
-            <div class="doc-foot-note">Incluida gratis para todos los planes · Renders 3D por talla + Hoja DTF</div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4-STEP FLOW (#flujo) -->
-    <section class="section" id="flujo">
-      <div class="container">
-        <div class="section-head center reveal">
-          <span class="section-kicker">Cómo funciona</span>
-          <h2>De la idea a la venta en 4 pasos</h2>
-        </div>
-
-        <div class="story-grid reveal">
-          <article class="story-card glow-card">
-            <span class="story-badge">PASO 01</span>
-            <div class="story-viz">
-              <img src="web/assets/catalog/short.png" alt="" loading="lazy" />
-              <span class="story-pill">22 × 18 cm</span>
-            </div>
-            <h3>Prepara tus artes</h3>
-            <p>Sube tus imágenes y define medidas reales en cm.</p>
-          </article>
-
-          <article class="story-card glow-card" data-delay="1">
-            <span class="story-badge">PASO 02</span>
-            <div class="story-viz">
-              <img src="web/assets/catalog/hoodie.png" alt="" loading="lazy" />
-              <span class="story-pill">Vista 360°</span>
-            </div>
-            <h3>Muéstralo en 3D</h3>
-            <p>Personaliza cada zona y gira la prenda en vivo.</p>
-          </article>
-
-          <article class="story-card glow-card" data-delay="2">
-            <span class="story-badge">PASO 03</span>
-            <div class="story-viz story-viz-kpi">
-              <strong>+$205</strong>
-              <span class="story-kpi-sub">Ganancia neta</span>
-              <span class="story-pill green">USD · EUR · Bs</span>
-            </div>
-            <h3>Calcula tu ganancia</h3>
-            <p>Optimiza el rollo DTF de 58 cm y protege tu margen (30%+).</p>
-          </article>
-
-          <article class="story-card glow-card" data-delay="3">
-            <span class="story-badge">PASO 04</span>
-            <div class="story-viz story-viz-kpi">
-              <strong>PDF + WA</strong>
-              <span class="story-kpi-sub">Listo para enviar</span>
-              <span class="story-pill green">Control total ✓</span>
-            </div>
-            <h3>Cobra y entrega</h3>
-            <p>Factura PDF, Orden de Trabajo + Hoja DTF y CRM.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- BEFORE VS AFTER (#comparativa) -->
-    <section class="section" id="comparativa">
-      <div class="container">
-        <div class="section-head center reveal">
-          <span class="section-kicker">Antes y después</span>
-          <h2>El cambio desde el primer pedido</h2>
-        </div>
-
-        <div class="compare-grid reveal">
-          <div class="compare-card bad">
-            <span class="compare-badge">Sin Myo</span>
-            <h3>Caos y cuentas a ojo</h3>
-            <div class="chaos-bubbles" aria-hidden="true">
-              <span>“¿Era talla M o L?”</span>
-              <span>“¿Ya me abonó?”</span>
-              <span>“¿Cuánto cuesta el rollo?”</span>
-            </div>
-            <ul class="compare-list">
-              <li>Regalas dinero en material que no cobraste.</li>
-              <li>Tallas perdidas entre cientos de mensajes.</li>
-              <li>Fin de mes sin saber tu ganancia real.</li>
-            </ul>
-          </div>
-          <div class="compare-card good">
-            <span class="compare-badge">Con Myo</span>
-            <h3>Todo claro en 30 segundos</h3>
-            <div class="clean-order-viz" aria-hidden="true">
-              <div class="cov-row"><strong>Club Norte · 20 und</strong><span class="cov-ok">3D aprobado ✓</span></div>
-              <div class="cov-row"><span>Ganancia neta</span><strong class="cov-money">+$205 USD</strong></div>
-            </div>
-            <ul class="compare-list">
-              <li>Presupuestos exactos en tu moneda.</li>
-              <li>Clientes, abonos y WhatsApp en un lugar.</li>
-              <li>Escala de emprendedor solo a equipo por WiFi.</li>
-            </ul>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- MYO ENTERPRISE: 3-PHONE ROLE PRIVACY SHOWCASE (#enterprise) -->
-    <section class="section section-cream" id="enterprise">
+    <!-- ACT 3: TALLER EN CONTROL (MIDNIGHT NAVY + LIVE PARALLEL HEAT PRESS) -->
+    <section class="band band-dark" id="taller">
+      <div class="container">
+        <div class="split-act reveal">
+          <div class="split-copy">
+            <div class="kicker">Taller en control</div>
+            <h2>Factura, Orden y<br />Hoja DTF al toque.</h2>
+            <div class="accent-rule"></div>
+            <p>Historial, clientes, equipo y producción 100% sin internet.</p>
+
+            <div class="taller-grid">
+              <div class="feature-rows">
+                <div class="feature-row">
+                  <div class="feature-icon">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#D0E6FD" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+                  </div>
+                  <div><strong>Factura PDF marca blanca</strong><span>Con tu propio logo y desglose real</span></div>
+                </div>
+                <div class="feature-row">
+                  <div class="feature-icon">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#D0E6FD" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+                  </div>
+                  <div><strong>Orden de trabajo + Hoja DTF</strong><span>Renders 3D por talla sin precios</span></div>
+                </div>
+                <div class="feature-row">
+                  <div class="feature-icon">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#D0E6FD" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                  </div>
+                  <div><strong>CRM de clientes y taller</strong><span>Abonos, equipo y estado 100% offline</span></div>
+                </div>
+              </div>
+
+              <!-- Live Animated Vertical Parallel SVG Heat Press -->
+              <div class="heatpress-pod" aria-label="Animación de plancha térmica vertical paralela">
+                <svg width="296" height="218" viewBox="0 0 320 232">
+                  <ellipse class="press-glow" cx="141" cy="154" rx="92" ry="20" fill="rgba(251,146,60,0.34)" />
+                  <rect x="36" y="184" width="248" height="24" rx="8" fill="#101B46" stroke="#D0E6FD" stroke-width="1.4" stroke-opacity="0.4" />
+                  <rect x="52" y="208" width="28" height="8" rx="4" fill="#060B22" />
+                  <rect x="240" y="208" width="28" height="8" rx="4" fill="#060B22" />
+                  <rect x="246" y="40" width="22" height="144" rx="6" fill="#233578" stroke="#D0E6FD" stroke-width="1.1" stroke-opacity="0.35" />
+                  <rect x="116" y="40" width="152" height="16" rx="6" fill="#2A408E" stroke="#D0E6FD" stroke-width="1.1" stroke-opacity="0.35" />
+                  <rect x="127" y="54" width="28" height="10" rx="3" fill="#162661" stroke="#D0E6FD" stroke-width="1.1" stroke-opacity="0.5" />
+                  <rect x="54" y="162" width="174" height="22" rx="5" fill="#1E2F6E" stroke="#D0E6FD" stroke-width="1.3" stroke-opacity="0.5" />
+                  <path d="M74 162 L90 146 L192 146 L208 162 Z" fill="#F1E4D1" stroke="#C8B69D" stroke-width="1.5" />
+                  <g class="press-logo">
+                    <circle cx="141" cy="154" r="6.5" fill="#162661" />
+                    <path d="M137.2 156.5 L139.2 151.2 L141 154.2 L142.8 151.2 L144.8 156.5" stroke="#F1E4D1" stroke-width="1.3" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+                  </g>
+                  <rect class="press-piston" x="135" y="56" width="12" height="28" rx="3" fill="#94A3B8" stroke="#D0E6FD" stroke-width="0.9" stroke-opacity="0.6" />
+                  <g class="press-moving">
+                    <rect x="54" y="84" width="174" height="26" rx="6" fill="#162661" stroke="#D0E6FD" stroke-width="2" />
+                    <line x1="64" y1="108" x2="218" y2="108" stroke="#D0E6FD" stroke-width="3" stroke-linecap="round" opacity="0.9" />
+                    <rect x="109" y="92" width="6" height="10" rx="2" fill="#D0E6FD" opacity="0.7" />
+                    <rect x="167" y="92" width="6" height="10" rx="2" fill="#D0E6FD" opacity="0.7" />
+                    <rect x="105" y="93" width="72" height="8" rx="4" fill="#F1E4D1" />
+                  </g>
+                  <rect x="198" y="8" width="110" height="34" rx="7" fill="#0B1438" stroke="#D0E6FD" stroke-width="1.5" stroke-opacity="0.65" />
+                  <text x="208" y="23" fill="#D0E6FD" font-size="11.5" font-weight="800" font-family="Outfit, sans-serif">165°C</text>
+                  <text x="298" y="23" text-anchor="end" fill="#F1E4D1" font-size="11.5" font-weight="900" font-family="Outfit, sans-serif">15s</text>
+                  <text x="208" y="36" fill="rgba(208,230,253,0.68)" font-size="8.8" font-weight="700" letter-spacing="0.8" font-family="Outfit, sans-serif">PRESIÓN PARALELA</text>
+                </svg>
+                <span class="pod-label"><span class="pod-dot"></span>Plancha térmica · 165°C</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="phone-stage">
+            <div class="phone-3d">
+              <div class="phone-screen">
+                <img src="web/assets/screens/screen-documentos.png" alt="Factura PDF y Orden de Trabajo real en Myo" loading="lazy" />
+              </div>
+            </div>
+            <div class="phone-shadow" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FRESH REAL SCREENSHOTS (#capturas) -->
+    <section class="band band-cream" id="capturas">
       <div class="container">
         <div class="section-head center reveal">
-          <span class="section-kicker">Para talleres con equipo · Myo Enterprise</span>
-          <h2>Qué ve cada quien en tu negocio</h2>
-          <p>Hasta 10 trabajadores conectados por WiFi con una sola suscripción y privacidad total.</p>
+          <div class="kicker">Capturas reales de la app</div>
+          <h2>Así se ve Myo hoy en tu teléfono.</h2>
+          <p>6 pantallas reales tomadas directamente de la grabación actual de la aplicación.</p>
         </div>
 
-        <div class="role-phones-grid reveal">
-          <article class="role-phone">
-            <div class="rp-head">
-              <span class="rp-role owner">Dueño</span>
-              <span class="rp-status">Control total</span>
-            </div>
-            <div class="rp-screen">
-              <div class="rp-card rp-card-hero">
-                <span>GANANCIA NETA</span>
-                <strong>$486.50</strong>
-              </div>
-              <div class="rp-row"><span>Inversión</span><strong>$820.00</strong></div>
-              <div class="rp-row"><span>Nómina y adelantos</span><strong>Al día</strong></div>
-              <div class="rp-row"><span>WiFi / QR</span><strong class="rp-ok">● Activo</strong></div>
-            </div>
+        <div class="screens-grid reveal">
+          <article class="shot-card">
+            <div class="shot-phone"><img src="web/assets/screens/screen-balance.png" alt="Inicio y balance de ganancias en Myo" loading="lazy" /></div>
+            <h3>Inicio y Balance</h3>
+            <p>Ganancias netas, tasas USD/EUR/Bs y acceso directo al CRM.</p>
           </article>
-
-          <article class="role-phone">
-            <div class="rp-head">
-              <span class="rp-role designer">Diseñador</span>
-              <span class="rp-status">Banco y 3D</span>
-            </div>
-            <div class="rp-screen">
-              <div class="rp-row"><span>Banco Compartido</span><strong>12 artes</strong></div>
-              <div class="rp-row"><span>Estudio 3D</span><strong>21 modelos</strong></div>
-              <div class="rp-row"><span>Pedido #084</span><strong>En diseño</strong></div>
-              <div class="rp-lock">✕ Sin ver costos ni ganancias</div>
-            </div>
+          <article class="shot-card">
+            <div class="shot-phone"><img src="web/assets/screens/screen-mockup3d.png" alt="Estudio 3D en vivo de Myo" loading="lazy" /></div>
+            <h3>Estudio 3D en Vivo</h3>
+            <p>Vista 360° sincronizada con tu lienzo de diseño.</p>
           </article>
-
-          <article class="role-phone">
-            <div class="rp-head">
-              <span class="rp-role workshop">Taller</span>
-              <span class="rp-status">Solo producción</span>
-            </div>
-            <div class="rp-screen">
-              <div class="rp-row"><span>OT #084</span><strong>20 Hoodies</strong></div>
-              <div class="rp-row"><span>Tallas</span><strong>S:4 M:8 L:6 XL:2</strong></div>
-              <div class="rp-row"><span>Pecho</span><strong>22 × 18 cm</strong></div>
-              <div class="rp-lock">✕ Sin ver precios ni clientes</div>
-            </div>
+          <article class="shot-card">
+            <div class="shot-phone"><img src="web/assets/screens/screen-lienzo.png" alt="Lienzo DTF de 58 cm en Myo" loading="lazy" /></div>
+            <h3>Lienzo DTF 58 cm</h3>
+            <p>Acomodo automático o manual para ahorrar material.</p>
+          </article>
+          <article class="shot-card">
+            <div class="shot-phone"><img src="web/assets/screens/screen-cotizar.png" alt="Cotizador paso 4 con renders 3D por talla" loading="lazy" /></div>
+            <h3>Cotizador con Renders 3D</h3>
+            <p>Prenda frente y espalda por talla con cálculo real.</p>
+          </article>
+          <article class="shot-card">
+            <div class="shot-phone"><img src="web/assets/screens/screen-documentos.png" alt="Botones de Factura PDF y Orden de Trabajo" loading="lazy" /></div>
+            <h3>Factura y Orden de Trabajo</h3>
+            <p>Genera PDF marca blanca y hoja DTF en un toque.</p>
+          </article>
+          <article class="shot-card">
+            <div class="shot-phone"><img src="web/assets/screens/screen-historial.png" alt="Historial y Cobranza con CRM" loading="lazy" /></div>
+            <h3>Historial y Cobranza</h3>
+            <p>KPIs claros, abonos, estados y cartera de clientes.</p>
           </article>
         </div>
+      </div>
+    </section>
 
-        <div class="ent-strip reveal">
-          <div class="ent-mini"><strong>01</strong><span>Banco de Diseños compartido</span></div>
-          <div class="ent-mini"><strong>02</strong><span>Hasta 10 trabajadores incluidos</span></div>
-          <div class="ent-mini"><strong>03</strong><span>Costos y nómina siempre privados</span></div>
-          <div class="ent-mini"><strong>04</strong><span>Nómina, adelantos y recibos</span></div>
+    <!-- ENTERPRISE ROLES (#equipos) -->
+    <section class="band band-dark" id="equipos">
+      <div class="container">
+        <div class="section-head center reveal">
+          <div class="kicker">Myo Enterprise · Hasta 10 trabajadores</div>
+          <h2>Qué ve cada rol en tu taller.</h2>
+          <p>Sincroniza tu equipo por WiFi local con una sola suscripción y privacidad total.</p>
+        </div>
+
+        <div class="roles-grid reveal">
+          <article class="role-card">
+            <div><h3>Dueño</h3><div class="role-sub">Control total desde tu teléfono</div></div>
+            <div class="role-rows">
+              <div class="role-row"><span>Ganancia neta</span><strong>En vivo</strong></div>
+              <div class="role-row"><span>Nómina, adelantos y recibos</span><strong>Al día</strong></div>
+              <div class="role-row"><span>Conexión WiFi / QR</span><strong>Activa</strong></div>
+            </div>
+          </article>
+          <article class="role-card">
+            <div><h3>Diseñador</h3><div class="role-sub">Banco compartido y Estudio 3D</div></div>
+            <div class="role-rows">
+              <div class="role-row"><span>Banco de diseños</span><strong>Sincronizado</strong></div>
+              <div class="role-row"><span>Estudio 3D</span><strong>21 modelos</strong></div>
+              <div class="role-row"><span>Pedidos asignados</span><strong>En vivo</strong></div>
+            </div>
+            <div class="role-lock">Sin acceso a costos ni ganancias</div>
+          </article>
+          <article class="role-card">
+            <div><h3>Taller</h3><div class="role-sub">Solo producción y entrega</div></div>
+            <div class="role-rows">
+              <div class="role-row"><span>Orden de trabajo</span><strong>Renders 3D + tallas</strong></div>
+              <div class="role-row"><span>Hoja DTF</span><strong>Medidas reales</strong></div>
+              <div class="role-row"><span>Estado de pedido</span><strong>1 toque</strong></div>
+            </div>
+            <div class="role-lock">Sin acceso a precios ni clientes</div>
+          </article>
         </div>
       </div>
     </section>
 
     <!-- PRICING (#planes) -->
-    <section class="section" id="planes">
+    <section class="band band-cream" id="planes">
       <div class="container">
         <div class="section-head center reveal">
-          <span class="section-kicker">Planes claros</span>
-          <h2>Un plan para cada etapa</h2>
-          <p>Empieza gratis y escala cuando tu negocio lo necesite.</p>
+          <div class="kicker">Planes claros</div>
+          <h2>Un plan para cada etapa.</h2>
+          <p>Empieza gratis y escala cuando tu marca lo necesite.</p>
           <div class="billing-switch">
-            <div class="seg-toggle">
-              <button type="button" class="seg-btn" data-billing="monthly">Mensual</button>
-              <button type="button" class="seg-btn active" data-billing="annual">Anual <span class="save-tag">-30%</span></button>
-            </div>
+            <button type="button" class="seg-btn" data-billing="monthly">Mensual</button>
+            <button type="button" class="seg-btn active" data-billing="annual">Anual -30%</button>
           </div>
         </div>
 
-        <div class="pricing-grid">
-          <div class="price-card reveal">
+        <div class="pricing-grid reveal">
+          <article class="price-card">
             <div>
-              <span class="plan-tag">Starter</span>
+              <div class="plan-name">Starter</div>
               <h3>Emprendedor</h3>
-              <p class="plan-persona">Primeros pedidos y pruebas 3D</p>
               <div class="price-amount">$0<span class="price-period">/siempre</span></div>
               <div class="price-saving"></div>
               <ul class="plan-list">
-                <li>Cotizador fácil y rápido</li>
+                <li>Cotizador rápido y guiado</li>
                 <li>6 modelos 3D gratis</li>
                 <li>Orden de Trabajo PDF</li>
               </ul>
             </div>
-            <a href="#beta" class="btn btn-ghost btn-sm">Probar gratis</a>
-          </div>
+            <a href="#beta" class="btn btn-navy-outline btn-sm">Probar gratis</a>
+          </article>
 
-          <div class="price-card pro reveal" data-delay="1">
+          <article class="price-card">
             <div>
-              <span class="plan-tag">Myo PRO</span>
+              <div class="plan-name">Myo PRO</div>
               <h3>Marca Propia</h3>
-              <p class="plan-persona">Emprendedores con ventas semanales</p>
               <div class="price-amount"><span data-monthly="$3.99" data-annual="$34.99">$34.99</span><span class="price-period" data-period>/año</span></div>
               <div class="price-saving" data-save-annual="Ahorras $12.89 (3 meses gratis)">Ahorras $12.89 (3 meses gratis)</div>
               <ul class="plan-list">
-                <li>Diseños ilimitados</li>
-                <li>Los 21 modelos 3D</li>
-                <li>Tu logo en PDF y respaldo</li>
+                <li>21 modelos 3D reales</li>
+                <li>Tu logo y colores en PDF</li>
+                <li>Agenda y respaldo local</li>
               </ul>
             </div>
-            <a href="#beta" class="btn btn-ghost btn-sm">Elegir PRO</a>
-          </div>
+            <a href="#beta" class="btn btn-navy-outline btn-sm">Elegir PRO</a>
+          </article>
 
-          <div class="price-card studio reveal" data-delay="2">
+          <article class="price-card">
             <div>
-              <span class="plan-tag">Myo STUDIO</span>
+              <div class="plan-name">Myo STUDIO</div>
               <h3>Taller</h3>
-              <p class="plan-persona">Talleres independientes con volumen</p>
               <div class="price-amount"><span data-monthly="$8.99" data-annual="$79.99">$79.99</span><span class="price-period" data-period>/año</span></div>
               <div class="price-saving" data-save-annual="Ahorras $27.89 (3 meses gratis)">Ahorras $27.89 (3 meses gratis)</div>
               <ul class="plan-list">
                 <li>Todo lo de PRO</li>
-                <li>Acomodo manual de material</li>
+                <li>Acomodo manual de rollo</li>
                 <li>Catálogos PDF y auditoría</li>
               </ul>
             </div>
-            <a href="#beta" class="btn btn-ghost btn-sm">Elegir STUDIO</a>
-          </div>
+            <a href="#beta" class="btn btn-navy-outline btn-sm">Elegir STUDIO</a>
+          </article>
 
-          <div class="price-card enterprise reveal" data-delay="3">
+          <article class="price-card featured">
             <div>
-              <span class="plan-tag">Myo ENTERPRISE</span>
+              <div class="plan-name">Myo ENTERPRISE</div>
               <h3>Equipo</h3>
-              <p class="plan-persona">Talleres con hasta 10 trabajadores</p>
               <div class="price-amount"><span data-monthly="$29.99" data-annual="$249.99">$249.99</span><span class="price-period" data-period>/año</span></div>
-              <div class="price-saving" data-save-annual="Ahorras $109.89 (3+ meses gratis)">Ahorras $109.89 (3+ meses gratis)</div>
-              <span class="plan-beta-note">Gratis 1 año para testers de la Beta</span>
+              <div class="price-saving" data-save-annual="Gratis 1 año para testers de la Beta">Gratis 1 año para testers de la Beta</div>
               <ul class="plan-list">
                 <li>Todo lo de PRO y STUDIO</li>
                 <li>Hasta 10 trabajadores incluidos</li>
                 <li>Banco compartido y WiFi en vivo</li>
               </ul>
             </div>
-            <a href="#beta" class="btn btn-emerald btn-sm">Elegir ENTERPRISE</a>
-          </div>
-        </div>
-
-        <div class="expansion-bar reveal">
-          <p><strong>¿Más de 10 trabajadores?</strong> Escríbenos a <span class="mono" data-email-text>manuelmdesing@gmail.com</span>.</p>
-          <div class="expansion-actions">
-            <a class="btn btn-emerald btn-sm" data-mailto="enterprise" href="#">Solicitar ampliación</a>
-            <button type="button" class="btn btn-ghost btn-sm" data-copy-email>Copiar correo</button>
-          </div>
+            <a href="#beta" class="btn btn-sky btn-sm">Unirme a la Beta</a>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- FAQ -->
-    <section class="section" id="faq">
+    <!-- FAQ (#faq) -->
+    <section class="band band-dark" id="faq">
       <div class="container">
         <div class="section-head center reveal">
-          <span class="section-kicker">Preguntas frecuentes</span>
-          <h2>Todo claro antes de empezar</h2>
+          <div class="kicker">Preguntas frecuentes</div>
+          <h2>Todo claro antes de empezar.</h2>
         </div>
 
         <div class="faq-list reveal">
@@ -943,8 +552,12 @@
             <div class="faq-a">No. Diseñas, cotizas y generas PDFs incluso sin conexión; solo usas el WiFi local para sincronizar un equipo.</div>
           </div>
           <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false"><span>¿Cómo consigo 1 año gratis de Myo Enterprise en la Beta?</span><span class="faq-plus">+</span></button>
+            <div class="faq-a">Solicita acceso a nuestra Beta cerrada en Android, prueba la app en tu taller y compártenos tus comentarios para activar tu año gratis de Myo Enterprise.</div>
+          </div>
+          <div class="faq-item">
             <button type="button" class="faq-q" aria-expanded="false"><span>¿Cada trabajador tiene que pagar aparte?</span><span class="faq-plus">+</span></button>
-            <div class="faq-a">No. Con <strong>Myo Enterprise</strong> solo paga el dueño y hasta 10 empleados usan las herramientas de su rol.</div>
+            <div class="faq-a">No. Con Myo Enterprise solo paga el dueño y hasta 10 empleados usan las herramientas de su rol.</div>
           </div>
           <div class="faq-item">
             <button type="button" class="faq-q" aria-expanded="false"><span>¿Mi equipo puede ver mis costos o ganancias?</span><span class="faq-plus">+</span></button>
@@ -954,61 +567,60 @@
             <button type="button" class="faq-q" aria-expanded="false"><span>¿Pierdo mis datos si cambio de teléfono?</span><span class="faq-plus">+</span></button>
             <div class="faq-a">No. Guardas una copia completa y la restauras en tu nuevo teléfono cuando quieras.</div>
           </div>
-          <div class="faq-item">
-            <button type="button" class="faq-q" aria-expanded="false"><span>¿Cómo consigo 1 año gratis de Myo Enterprise en la Beta?</span><span class="faq-plus">+</span></button>
-            <div class="faq-a">Solicita acceso a nuestra Beta cerrada en Android, prueba la app en tu taller y compártenos tus comentarios para activar tu año gratis de <strong>Myo Enterprise</strong>.</div>
-          </div>
-          <div class="faq-item">
-            <button type="button" class="faq-q" aria-expanded="false"><span>¿Cómo pido cupo para más de 10 trabajadores?</span><span class="faq-plus">+</span></button>
-            <div class="faq-a">Toca <strong>Solicitar ampliación</strong> o escribe a <span class="mono" data-email-text>manuelmdesing@gmail.com</span>.</div>
-          </div>
         </div>
       </div>
     </section>
 
-    <!-- FINAL CTA -->
-    <section class="section" id="beta">
-      <div class="container">
-        <div class="cta-banner reveal">
-          <div class="cta-ring r1" aria-hidden="true"></div>
-          <div class="cta-ring r2" aria-hidden="true"></div>
-          <div class="cta-inner">
-            <span class="beta-gift-pill">BETA CERRADA · CUPOS LIMITADOS</span>
-            <h2>Únete a la Beta y llévate 1 año gratis de Myo Enterprise</h2>
-            <p>Sé parte del lanzamiento. Prueba Myo en Android, cuéntanos tu experiencia y recibe 1 año completo de Myo Enterprise sin costo.</p>
-            <div class="cta-buttons">
-              <a class="btn btn-navy btn-magnetic" data-mailto="beta" href="#">Solicitar acceso por correo</a>
-              <button type="button" class="btn btn-cta-outline" data-copy-email>Copiar correo</button>
-            </div>
-            <div class="store-badges center" aria-label="Tiendas">
-              <a href="#beta" class="store-badge" data-mailto="beta">
-                <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
-                  <path fill="#4285F4" d="M3.6 2.2c-.3.3-.5.8-.5 1.4v16.8c0 .6.2 1.1.5 1.4l.1.1 9.4-9.4v-.2L3.7 2.1l-.1.1z" />
-                  <path fill="#34A853" d="M16.2 15.6l-3.1-3.1v-.2l3.1-3.1.1.1 3.7 2.1c1.1.6 1.1 1.6 0 2.2l-3.7 2.1-.1-.1z" />
-                  <path fill="#FBBC04" d="M16.3 15.5L13.1 12.3 3.6 21.8c.4.4 1 .4 1.7 0l11-6.3z" />
-                  <path fill="#EA4335" d="M16.3 9.1L5.3 2.8c-.7-.4-1.3-.4-1.7 0l9.5 9.5 3.2-3.2z" />
-                </svg>
-                <span class="store-badge-text"><small>Disponible en</small><strong>Google Play</strong></span>
-              </a>
-              <div class="store-badge store-badge-soon" aria-label="Próximamente en App Store">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.67-.81 1.12-1.94.99-3.07-.96.04-2.13.64-2.82 1.45-.61.71-1.15 1.86-1 2.96 1.07.08 2.16-.54 2.83-1.34" />
-                </svg>
-                <span class="store-badge-text"><small>Próximamente en</small><strong>App Store</strong></span>
-              </div>
-            </div>
+    <!-- LUXURY END-CARD BETA CTA (#beta — ZERO center white glow, wordmark only) -->
+    <section class="endcard" id="beta">
+      <div class="corner-bracket cb-tl" aria-hidden="true"></div>
+      <div class="corner-bracket cb-tr" aria-hidden="true"></div>
+      <div class="corner-bracket cb-bl" aria-hidden="true"></div>
+      <div class="corner-bracket cb-br" aria-hidden="true"></div>
+      <img src="web/assets/catalog/hoodie.png" alt="" class="endcard-sil endcard-sil-l" aria-hidden="true" />
+      <img src="web/assets/catalog/jacket.png" alt="" class="endcard-sil endcard-sil-r" aria-hidden="true" />
+
+      <div class="container reveal">
+        <div class="wordmark-lockup">
+          <div class="wordmark-line"></div>
+          <img src="web/assets/logo-wordmark.png" alt="Myo" class="endcard-wordmark" />
+          <div class="wordmark-line r"></div>
+        </div>
+        <div class="endcard-slogan">Viste tus ideas, estampa tu realidad</div>
+        <h2>Únete a la Beta cerrada y llévate 1 año gratis de Myo Enterprise.</h2>
+        <p>Sé parte del lanzamiento. Prueba Myo en Android, cuéntanos tu experiencia y activa un año completo sin costo.</p>
+
+        <div class="endcard-actions">
+          <a class="btn btn-sky" data-mailto="beta" href="#">Solicitar acceso por correo</a>
+          <button type="button" class="btn btn-ghost" data-copy-email>Copiar correo</button>
+        </div>
+
+        <div class="store-badges center" aria-label="Tiendas">
+          <a class="store-badge" data-mailto="beta" href="#">
+            <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="#4285F4" d="M3.6 2.2c-.3.3-.5.8-.5 1.4v16.8c0 .6.2 1.1.5 1.4l.1.1 9.4-9.4v-.2L3.7 2.1l-.1.1z" />
+              <path fill="#34A853" d="M16.2 15.6l-3.1-3.1v-.2l3.1-3.1.1.1 3.7 2.1c1.1.6 1.1 1.6 0 2.2l-3.7 2.1-.1-.1z" />
+              <path fill="#FBBC04" d="M16.3 15.5L13.1 12.3 3.6 21.8c.4.4 1 .4 1.7 0l11-6.3z" />
+              <path fill="#EA4335" d="M16.3 9.1L5.3 2.8c-.7-.4-1.3-.4-1.7 0l9.5 9.5 3.2-3.2z" />
+            </svg>
+            <span class="store-badge-text"><small>Disponible en</small><strong>Google Play</strong></span>
+          </a>
+          <div class="store-badge store-badge-soon" aria-label="Próximamente en App Store">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="#F1E4D1" aria-hidden="true">
+              <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.67-.81 1.12-1.94.99-3.07-.96.04-2.13.64-2.82 1.45-.61.71-1.15 1.86-1 2.96 1.07.08 2.16-.54 2.83-1.34" />
+            </svg>
+            <span class="store-badge-text"><small>Próximamente en</small><strong>App Store</strong></span>
           </div>
         </div>
+
+        <span class="endcard-url">manukex.github.io/myo-web</span>
       </div>
     </section>
   </main>
 
   <footer class="footer">
     <div class="container footer-inner">
-      <div class="brand">
-        <img src="web/assets/logo-mark.png" alt="Logo Myo" class="brand-mark footer-brand-mark" />
-        <span>© 2026 Myo · Manuel Matos</span>
-      </div>
+      <span>© 2026 Myo · Manuel Matos</span>
       <div class="footer-links">
         <a href="privacy_policy.html">Política de Privacidad</a>
         <a href="terms_of_service.html">Términos y Condiciones</a>
@@ -1020,6 +632,6 @@
   <button type="button" class="back-to-top" id="backToTop" aria-label="Volver arriba">↑</button>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="web/app.js?v=20261229"></script>
+  <script src="web/app.js?v=20261229b"></script>
 </body>
 </html>
