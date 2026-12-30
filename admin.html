@@ -194,11 +194,14 @@
       }
 
       function buildTemplates(r) {
-        const code = r.code || '[CÓDIGO]';
+        const cleanCode = (r.code || '').trim();
+        const redeemUrl = cleanCode
+          ? `https://play.google.com/redeem?code=${encodeURIComponent(cleanCode)}`
+          : 'https://play.google.com/redeem';
         return {
           invite: `¡Llegó tu turno en la Beta Cerrada de Myo! 🚀\n\nYa habilitamos tu acceso en Google Play para: ${r.email}\nTienes 24 horas para instalar la app y confirmar que entraste.\n\nEnlace de prueba: [ENLACE GOOGLE PLAY]`,
           skipped: `Hola 👋 Como no recibimos confirmación dentro de las 24h de tu turno en la Beta Cerrada de Myo, cedimos el cupo al siguiente de la lista. Si se libera otro espacio te avisaremos.`,
-          enterprise: `¡Gracias por completar la Beta Cerrada de Myo! 🎉\n\nTu código por 1 año gratis de Myo Enterprise es:\n${code}\n\nActívalo en: Myo → Ajustes → Suscripción → Canjear código.`,
+          enterprise: `¡Gracias por completar la Beta Cerrada de Myo! 🎉\n\nAquí tienes tu código promocional de 1 solo uso en Google Play por 1 año gratis de Myo Enterprise:\n${cleanCode || '[CÓDIGO PLAY STORE]'}\n\nCanjéalo aquí: ${redeemUrl}\nLuego abre Myo → Ajustes → Suscripción → Restaurar compras.`,
         };
       }
 
@@ -254,8 +257,8 @@
             <div>
               <div class="inline-edit">
                 <div>
-                  <label>Código Enterprise</label>
-                  <input type="text" class="js-code" value="${(r.code || '').replace(/"/g, '&quot;')}" placeholder="MYO-ENT-..." />
+                  <label>Código Play Store (1 uso)</label>
+                  <input type="text" class="js-code" value="${(r.code || '').replace(/"/g, '&quot;')}" placeholder="Ej: ABCD-EFGH-IJKL" />
                 </div>
                 <div>
                   <label>Notas</label>
