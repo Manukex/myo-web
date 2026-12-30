@@ -1,160 +1,229 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Política de Privacidad - Myo</title>
-  <link rel="icon" type="image/png" href="web/assets/favicon.png?v=2" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Política de Privacidad — Myo</title>
+  <meta name="theme-color" content="#162661" />
+  <link rel="icon" type="image/png" href="web/assets/favicon.png?v=20261230a" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
+    :root {
+      --midnight: #060b22;
+      --navy-deep: #0b1438;
+      --navy: #162661;
+      --navy-soft: #233578;
+      --sky: #d0e6fd;
+      --cream: #f1e4d1;
+      --cream-soft: #faf3e8;
+      --font-display: 'Outfit', system-ui, sans-serif;
+      --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      line-height: 1.6;
-      color: #1e293b;
-      background-color: #f8fafc;
       margin: 0;
-      padding: 0;
+      font-family: var(--font-body);
+      color: var(--navy);
+      background: linear-gradient(160deg, var(--cream) 0%, #e7d6be 100%);
+      line-height: 1.65;
+      min-height: 100vh;
     }
-    .header {
-      background-color: #162661;
-      color: #F1E4D1;
-      padding: 40px 20px;
+    .hero {
+      position: relative;
+      background: linear-gradient(155deg, var(--navy) 0%, var(--navy-deep) 60%, var(--midnight) 100%);
+      color: var(--cream);
+      padding: 40px 20px 76px;
       text-align: center;
+      overflow: hidden;
+      clip-path: polygon(0 0, 100% 0, 100% 88%, 0 100%);
     }
-    .header h1 {
-      margin: 0;
-      font-size: 2.2rem;
-      letter-spacing: -0.5px;
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(208,230,253,0.12) 1.4px, transparent 1.4px);
+      background-size: 40px 40px;
+      opacity: 0.6;
+      pointer-events: none;
     }
-    .header p {
-      margin: 8px 0 0;
-      opacity: 0.85;
-      font-size: 0.95rem;
-    }
-    .container {
-      max-width: 800px;
-      margin: 30px auto;
-      background: #ffffff;
-      padding: 40px;
-      border-radius: 16px;
-      box-shadow: 0 4px 20px rgba(0,0,0,0.06);
-    }
-    h2 {
-      color: #162661;
-      border-bottom: 2px solid #e2e8f0;
-      padding-bottom: 8px;
-      margin-top: 32px;
-    }
-    h3 {
-      color: #0f172a;
-    }
-    ul {
-      padding-left: 20px;
-    }
-    li {
-      margin-bottom: 8px;
-    }
-    .badge {
+    .hero-inner { position: relative; z-index: 2; max-width: 820px; margin: 0 auto; }
+    .wordmark { height: 34px; width: auto; margin: 0 auto 18px; display: block; }
+    .kicker {
       display: inline-block;
-      background: #162661;
-      color: #F1E4D1;
-      padding: 4px 10px;
-      border-radius: 6px;
-      font-size: 0.75rem;
-      font-weight: 700;
+      background: var(--sky);
+      color: var(--navy);
+      font-family: var(--font-display);
+      font-size: 0.78rem;
+      font-weight: 900;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
-      letter-spacing: 1px;
+      padding: 6px 18px;
+      transform: rotate(-1.4deg);
+      margin-bottom: 14px;
     }
-    .callout {
-      background: #f1f5f9;
-      border-left: 4px solid #162661;
-      padding: 16px;
-      border-radius: 0 8px 8px 0;
-      margin: 20px 0;
-      font-size: 0.95rem;
+    .hero h1 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 900;
+      letter-spacing: -0.025em;
+      line-height: 1.06;
     }
-    .callout-legal {
-      background: #f0fdf4;
-      border-left: 4px solid #16a34a;
-      padding: 16px;
-      border-radius: 0 8px 8px 0;
-      margin: 20px 0;
-      font-size: 0.95rem;
-      color: #166534;
+    .hero p {
+      margin: 12px 0 0;
+      color: var(--sky);
+      font-size: 0.96rem;
+      opacity: 0.9;
     }
     .nav-links {
-      margin-top: 20px;
-      text-align: center;
+      margin-top: 22px;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 18px;
     }
     .nav-links a {
-      color: #162661;
+      color: var(--cream);
+      font-family: var(--font-display);
       font-weight: 700;
+      font-size: 0.9rem;
       text-decoration: none;
-      margin: 0 15px;
-      padding-bottom: 2px;
-      border-bottom: 1.5px solid #162661;
+      padding-bottom: 3px;
+      border-bottom: 2px solid rgba(208,230,253,0.45);
+      transition: color 0.2s, border-color 0.2s;
     }
-    .nav-links a:hover {
-      opacity: 0.75;
+    .nav-links a:hover, .nav-links a.active {
+      color: var(--sky);
+      border-color: var(--sky);
+    }
+    .container {
+      max-width: 840px;
+      margin: -26px auto 52px;
+      position: relative;
+      z-index: 3;
+      background: var(--cream-soft);
+      border: 2.5px solid var(--navy);
+      border-radius: 26px;
+      padding: 40px 38px;
+      box-shadow: 0 28px 60px rgba(22,38,97,0.16);
+    }
+    h2 {
+      font-family: var(--font-display);
+      font-size: 1.38rem;
+      font-weight: 900;
+      color: var(--navy);
+      border-left: 6px solid var(--navy);
+      padding-left: 14px;
+      margin: 34px 0 14px;
+      line-height: 1.2;
+    }
+    p, li { color: var(--navy-soft); font-size: 0.97rem; }
+    strong { color: var(--navy); }
+    ul { padding-left: 20px; }
+    li { margin-bottom: 10px; }
+    .callout {
+      background: var(--sky);
+      border: 2px solid var(--navy);
+      border-radius: 16px;
+      padding: 18px 20px;
+      margin: 20px 0;
+      color: var(--navy);
+      font-size: 0.94rem;
+    }
+    .callout-dark {
+      background: var(--navy);
+      color: var(--cream);
+      border-radius: 16px;
+      padding: 18px 20px;
+      margin: 20px 0;
+      font-size: 0.94rem;
+    }
+    .callout-dark strong { color: var(--sky); }
+    .meta {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--navy-soft);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 18px;
     }
     .footer {
+      background: var(--midnight);
+      color: rgba(241,228,209,0.78);
       text-align: center;
-      margin: 40px 0;
-      color: #64748b;
-      font-size: 0.85rem;
+      padding: 28px 20px;
+      font-size: 0.86rem;
+    }
+    .footer a { color: var(--sky); text-decoration: none; font-weight: 700; }
+    @media (max-width: 640px) {
+      .container { margin: -20px 14px 40px; padding: 26px 20px; border-radius: 20px; }
     }
   </style>
 </head>
 <body>
-
-  <div class="header">
-    <h1>Myo — Política de Privacidad</h1>
-    <p>Desarrollador y Titular: Manuel Matos | Paquete: com.myo.app | Jurisdicción: República Bolivariana de Venezuela</p>
-    <div class="nav-links">
-      <a href="index.html" style="color: #F1E4D1; border-color: #F1E4D1;">← Inicio</a>
-      <a href="privacy_policy.html" style="color: #F1E4D1; border-color: #F1E4D1;">Política de Privacidad</a>
-      <a href="terms_of_service.html" style="color: #F1E4D1; border-color: #F1E4D1;">Términos y Condiciones</a>
+  <header class="hero">
+    <div class="hero-inner">
+      <img src="web/assets/logo-wordmark.png" alt="Myo" class="wordmark" />
+      <div class="kicker">Documento legal · 2026</div>
+      <h1>Política de Privacidad</h1>
+      <p>Titular: Manuel Matos · Paquete: com.myo.app · República Bolivariana de Venezuela</p>
+      <nav class="nav-links" aria-label="Navegación legal">
+        <a href="index.html">← Inicio</a>
+        <a href="privacy_policy.html" class="active">Política de Privacidad</a>
+        <a href="terms_of_service.html">Términos y Condiciones</a>
+        <a href="https://www.instagram.com/myoappve/" target="_blank" rel="noopener">@myoappve</a>
+      </nav>
     </div>
-  </div>
+  </header>
 
-  <div class="container">
-    <span class="badge">Marco Legal Venezolano e Internacional</span>
+  <main class="container">
+    <div class="meta">Última actualización: diciembre de 2026 · Marco legal venezolano e internacional</div>
 
-    <div class="callout-legal">
-      <strong>Fundamentación Jurídica (República Bolivariana de Venezuela):</strong><br>
-      Esta política da estricto cumplimiento a los Artículos 28 (Hábeas Data) y 60 (Protección a la Intimidad e Informática) de la <strong>Constitución de la República Bolivariana de Venezuela</strong>, así como a la <strong>Ley Especial contra los Delitos Informáticos</strong> (G.O. N° 37.313) y la <strong>Ley de Mensajes de Datos y Firmas Electrónicas</strong> (G.O. N° 37.148).
+    <div class="callout">
+      <strong>Fundamentación jurídica (República Bolivariana de Venezuela):</strong><br />
+      Esta política da cumplimiento a los Artículos 28 (Hábeas Data) y 60 (Protección a la Intimidad e Informática) de la Constitución de la República Bolivariana de Venezuela, la Ley Especial contra los Delitos Informáticos (G.O. N° 37.313) y la Ley de Mensajes de Datos y Firmas Electrónicas (G.O. N° 37.148).
     </div>
 
-    <h2>1. Privacidad y Seguridad por Diseño (Local-First)</h2>
-    <p><strong>Myo</strong> es una herramienta profesional de cotización, cálculo y visualización para talleres textiles (DTF, sublimación, vinil y serigrafía), desarrollada independientemente por <strong>Manuel Matos</strong>.</p>
-    <p>Operamos bajo el principio <strong>Local-First</strong>: Toda tu información comercial, precios, presupuestos, clientes, configuraciones de taller y notas se almacenan <strong>exclusivamente en tu dispositivo móvil</strong>. No recopilamos, no almacenamos en la nube ni transferimos datos a servidores de terceros.</p>
+    <h2>1. Privacidad y arquitectura Local-First</h2>
+    <p><strong>Myo</strong> es una aplicación profesional de diseño 3D, optimización de rollos DTF, cotización y gestión de talleres textiles desarrollada por <strong>Manuel Matos</strong>.</p>
+    <p>Toda tu información comercial —costos, márgenes, cotizaciones, clientes, inventarios, nómina, notas y diseños— se almacena <strong>exclusivamente en tu dispositivo móvil</strong>. No recopilamos, no vendemos ni transferimos tus datos a servidores de terceros en la nube.</p>
 
-    <h2>2. Permisos Solicitados y Justificación</h2>
+    <h2>2. Sincronización local de equipo (Myo Enterprise)</h2>
+    <p>En el plan <strong>Myo ENTERPRISE</strong>, la sincronización entre el dispositivo principal del dueño y hasta 10 trabajadores funciona únicamente mediante <strong>red WiFi local (LAN), PC Hub local o archivos exportados <code>.myosync</code></strong> compartidos directamente por el taller. Los datos no pasan por servidores externos ni nubes de terceros, y los perfiles por rol ocultan costos, márgenes y finanzas a los trabajadores.</p>
+
+    <h2>3. Permisos solicitados y su uso exacto</h2>
     <ul>
-      <li><strong>Galería y Fotos (READ_MEDIA_IMAGES):</strong> Utilizado únicamente cuando importas manualmente diseños, artes o logos para tus cotizaciones o membretes de facturas. Se procesan 100% en local.</li>
-      <li><strong>Compartir Archivos (expo-sharing):</strong> Se invoca únicamente cuando decides exportar un PDF de cotización, enviar un recibo a WhatsApp o generar una copia de seguridad.</li>
-      <li><strong>Notificaciones Locales:</strong> Recordatorios locales de fechas de entrega programadas por ti. No emitimos notificaciones publicitarias ni telemetría invasiva.</li>
+      <li><strong>Galería y Fotos (<code>READ_MEDIA_IMAGES</code> / <code>READ_MEDIA_VISUAL_USER_SELECTED</code>):</strong> solo se usa cuando importas tus propios artes, logos o comprobantes/capturas de pago de nómina dentro de la app. Se procesan en local.</li>
+      <li><strong>Cámara (<code>CAMERA</code>):</strong> únicamente para escanear códigos QR de vinculación local de trabajadores en Myo Enterprise. No grabamos video ni subimos fotos.</li>
+      <li><strong>Notificaciones y vibración (<code>POST_NOTIFICATIONS</code> / <code>VIBRATE</code>):</strong> recordatorios locales de fechas de entrega y avisos locales de estado de órdenes entre dueño y equipo. Sin publicidad invasiva.</li>
+      <li><strong>WiFi, red e internet (<code>ACCESS_WIFI_STATE</code> / <code>ACCESS_NETWORK_STATE</code> / <code>INTERNET</code>):</strong> comunicación en red local para Myo Enterprise, consulta opcional de tasas cambiarias y validación segura de suscripciones en Google Play / RevenueCat.</li>
+      <li><strong>Compartir archivos (exportación local):</strong> solo se invoca cuando decides exportar facturas PDF, órdenes de trabajo, catálogos, respaldos firmados JSON o paquetes <code>.myosync</code>.</li>
     </ul>
 
-    <h2>3. Facturación y Suscripciones (Google Play)</h2>
-    <p>Las suscripciones a los planes Pro y Studio se procesan directamente a través de <strong>Google Play In-App Billing</strong> con la infraestructura de RevenueCat bajo estándares bancarios internacionales. Manuel Matos / Myo nunca procesa ni almacena números de tarjeta ni datos bancarios.</p>
+    <h2>4. Planes y facturación (Google Play)</h2>
+    <p>Las suscripciones a <strong>Starter (gratuito), Myo PRO, Myo STUDIO y Myo ENTERPRISE</strong> se procesan mediante <strong>Google Play In-App Billing</strong> y la infraestructura de <strong>RevenueCat</strong>. Myo nunca accede ni almacena números de tarjeta ni datos bancarios.</p>
 
-    <h2>4. Respaldo y Control Total (Hábeas Data)</h2>
-    <p>En apego al derecho constitucional de autodeterminación informativa y hábeas data, puedes exportar toda tu base de datos en formato JSON en cualquier momento desde <em>Ajustes > Base de Datos y Sistema</em>, o borrarla definitivamente mediante <em>Limpiar Caché y Datos</em>.</p>
+    <h2>5. Respaldo y control total (Hábeas Data)</h2>
+    <p>Puedes exportar una copia completa de tu base de datos en formato JSON firmado (SHA-256) desde <em>Ajustes → Base de Datos y Sistema</em>, o eliminar tus datos locales en cualquier momento desde la app o desinstalándola.</p>
 
-    <h2>5. Reserva de Derechos contra Minería de IA (TDM Opt-Out)</h2>
-    <div class="callout">
-      <strong>Prohibición Expresa de Minería de Datos e Inteligencia Artificial:</strong><br>
-      Queda terminantemente prohibido el uso de técnicas de web scraping, extracción automatizada o minería de texto y datos (TDM) sobre cualquier aspecto técnico, pantalla, esquema o dato derivado de Myo para el entrenamiento de modelos de Inteligencia Artificial (LLMs, agentes autónomos o modelos de visión) sin autorización previa por escrito de Manuel Matos.
+    <h2>6. Reserva contra minería de datos e IA</h2>
+    <div class="callout-dark">
+      <strong>Prohibición expresa de minería de datos e inteligencia artificial (TDM Opt-Out):</strong><br />
+      Queda prohibida la extracción automatizada, web scraping o minería de texto y datos sobre cualquier pantalla, código, esquema o activo de Myo para entrenar modelos de IA sin autorización escrita de Manuel Matos.
     </div>
 
-    <h2>6. Contacto y Soporte</h2>
-    <p>Si tienes preguntas o necesitas soporte, comunícate directamente con el desarrollador: <strong>manuelmdesing@gmail.com</strong><br>
-    Caracas, República Bolivariana de Venezuela.</p>
-  </div>
+    <h2>7. Contacto y soporte</h2>
+    <p>Para soporte, privacidad o solicitudes sobre la Beta cerrada:<br />
+      Correo oficial: <strong><a href="mailto:myoappve@gmail.com" style="color:#162661;">myoappve@gmail.com</a></strong><br />
+      Instagram: <strong><a href="https://www.instagram.com/myoappve/" target="_blank" rel="noopener" style="color:#162661;">@myoappve</a></strong><br />
+      Caracas, República Bolivariana de Venezuela.
+    </p>
+  </main>
 
-  <div class="footer">
-    &copy; 2026 Myo. Desarrollado por Manuel Matos. Todos los derechos reservados.
-  </div>
-
+  <footer class="footer">
+    © 2026 Myo · Manuel Matos · <a href="mailto:myoappve@gmail.com">myoappve@gmail.com</a>
+  </footer>
 </body>
 </html>

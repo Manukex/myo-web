@@ -3,7 +3,8 @@
    ========================================================================== */
 
 const MYO_CONFIG = {
-  contactEmail: 'manuelmdesing@gmail.com',
+  contactEmail: 'myoappve@gmail.com',
+  instagramUrl: 'https://www.instagram.com/myoappve/',
 };
 
 function buildMailto(subject, body) {
@@ -26,11 +27,14 @@ function hydrateContacts() {
   document.querySelectorAll('[data-mailto="beta"]').forEach((el) => {
     el.href = buildMailto(
       'Acceso Beta Cerrada — 1 año gratis de Myo Enterprise',
-      'Hola equipo de Myo,\n\nQuiero unirme a la Beta cerrada en Android y aplicar al año gratis de Myo Enterprise.\nNombre del taller: \nCorreo de Google Play: \n'
+      'Hola equipo de Myo,\n\nQuiero anotarme en la lista de la Beta cerrada en Android (por orden de llegada) y aplicar al año gratis de Myo Enterprise.\n\nNombre y usuario de Instagram: \nCorreo Gmail de Google Play: \n¿Qué estampas en tu taller?: \n'
     );
   });
   document.querySelectorAll('[data-mailto="contact"]').forEach((el) => {
     el.href = buildMailto('Contacto — Myo', 'Hola Manuel,\n\n');
+  });
+  document.querySelectorAll('[data-instagram-link]').forEach((el) => {
+    el.href = MYO_CONFIG.instagramUrl;
   });
   document.querySelectorAll('[data-copy-email]').forEach((btn) => {
     btn.addEventListener('click', () => {
