@@ -606,6 +606,37 @@ h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; }
 .endcard h2 { font-size: clamp(1.7rem, 3vw, 2.45rem); font-weight: 900; max-width: 720px; margin: 0 auto 14px; color: var(--sky); }
 .endcard p { max-width: 580px; margin: 0 auto 30px; color: var(--cream-dim); }
 .endcard-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 14px; margin-bottom: 28px; }
+.beta-form-card {
+  max-width: 680px; margin: 0 auto 28px; padding: 26px 24px;
+  border-radius: 24px; text-align: left;
+  background: rgba(6, 11, 34, 0.72); border: 1.5px solid rgba(208, 230, 253, 0.3);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.42);
+}
+.beta-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.beta-field label {
+  display: block; font-family: var(--font-display); font-size: 0.78rem;
+  font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--sky); margin-bottom: 6px;
+}
+.beta-field input, .beta-field select {
+  width: 100%; padding: 12px 14px; border-radius: 12px;
+  border: 1.5px solid rgba(208, 230, 253, 0.28);
+  background: rgba(255, 255, 255, 0.06); color: var(--cream);
+  font: inherit; font-size: 0.94rem;
+}
+.beta-field select option { background: var(--navy-deep); color: var(--cream); }
+.beta-field input::placeholder { color: rgba(241, 228, 209, 0.48); }
+.beta-hp { position: absolute; left: -9999px; opacity: 0; pointer-events: none; }
+.beta-check {
+  display: flex; align-items: flex-start; gap: 10px;
+  margin: 14px 0 18px; font-size: 0.86rem; color: var(--cream-dim); cursor: pointer;
+}
+.beta-check input { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--sky); flex-shrink: 0; }
+.beta-feedback { display: none; margin-top: 12px; padding: 11px 14px; border-radius: 12px; font-size: 0.88rem; font-weight: 700; }
+.beta-feedback.show { display: block; }
+.beta-feedback.ok { background: rgba(52, 211, 153, 0.16); border: 1px solid rgba(52, 211, 153, 0.45); color: #a7f3d0; }
+.beta-feedback.error { background: rgba(248, 113, 113, 0.16); border: 1px solid rgba(248, 113, 113, 0.45); color: #fecaca; }
+@media (max-width: 640px) { .beta-form-grid { grid-template-columns: 1fr; } }
 .endcard-url { display: inline-block; margin-top: 22px; font-family: var(--font-display); font-size: 1.15rem; font-weight: 600; color: var(--sky); letter-spacing: 0.03em; }
 
 .footer {

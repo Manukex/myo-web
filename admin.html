@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Panel Beta Cerrada — Myo</title>
+  <meta name="theme-color" content="#060B22" />
+  <link rel="icon" type="image/png" href="web/assets/favicon.png?v=20261230b" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --midnight: #060b22;
+      --navy-deep: #0b1438;
+      --navy: #162661;
+      --sky: #d0e6fd;
+      --cream: #f1e4d1;
+      --cream-dim: rgba(241, 228, 209, 0.78);
+      --emerald: #34d399;
+      --amber: #fbbf24;
+      --danger: #f87171;
+      --font-display: 'Outfit', system-ui, sans-serif;
+      --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      background: linear-gradient(160deg, var(--navy) 0%, var(--navy-deep) 55%, var(--midnight) 100%);
+      color: var(--cream);
+      min-height: 100vh;
+    }
+    .wrap { width: min(1240px, 100% - 32px); margin: 0 auto; padding: 28px 0 60px; }
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 16px; padding-bottom: 20px;
+      border-bottom: 1px solid rgba(208,230,253,0.18); margin-bottom: 26px;
+    }
+    .brand { display: flex; align-items: center; gap: 14px; }
+    .brand img { height: 28px; width: auto; }
+    .brand span {
+      font-family: var(--font-display); font-weight: 800; font-size: 0.78rem;
+      letter-spacing: 0.14em; text-transform: uppercase;
+      background: var(--sky); color: var(--navy); padding: 4px 12px; border-radius: 6px;
+    }
+    .btn {
+      font-family: var(--font-display); font-weight: 800; font-size: 0.86rem;
+      padding: 10px 18px; border-radius: 999px; border: 1.5px solid transparent;
+      cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .btn-sky { background: var(--sky); color: var(--navy); }
+    .btn-ghost { background: transparent; color: var(--cream); border-color: rgba(208,230,253,0.34); }
+    .btn-sm { padding: 7px 12px; font-size: 0.78rem; border-radius: 10px; }
+    .login-card {
+      max-width: 460px; margin: 72px auto; padding: 34px 28px;
+      background: rgba(6,11,34,0.82); border: 2px solid var(--sky);
+      border-radius: 24px; box-shadow: 0 30px 70px rgba(0,0,0,0.45);
+    }
+    .login-card h1 { font-family: var(--font-display); margin: 0 0 8px; font-size: 1.7rem; }
+    .login-card p { margin: 0 0 22px; color: var(--cream-dim); font-size: 0.9rem; }
+    label { display: block; font-size: 0.78rem; font-weight: 700; color: var(--sky); margin-bottom: 6px; }
+    input, select, textarea {
+      width: 100%; padding: 11px 13px; border-radius: 12px;
+      border: 1.5px solid rgba(208,230,253,0.28);
+      background: rgba(255,255,255,0.06); color: var(--cream);
+      font: inherit; font-size: 0.92rem; margin-bottom: 14px;
+    }
+    select option { background: var(--navy-deep); color: var(--cream); }
+    .kpis {
+      display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; margin-bottom: 22px;
+    }
+    .kpi {
+      background: rgba(208,230,253,0.06); border: 1px solid rgba(208,230,253,0.2);
+      border-radius: 16px; padding: 14px 16px;
+    }
+    .kpi strong { display: block; font-family: var(--font-display); font-size: 1.7rem; color: var(--cream); }
+    .kpi span { font-size: 0.74rem; color: var(--sky); text-transform: uppercase; letter-spacing: 0.08em; }
+    .controls {
+      display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between;
+      margin-bottom: 18px;
+    }
+    .controls input { max-width: 320px; margin-bottom: 0; }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip {
+      border: 1px solid rgba(208,230,253,0.26); background: transparent; color: var(--cream-dim);
+      padding: 7px 14px; border-radius: 999px; font-size: 0.8rem; font-weight: 700; cursor: pointer;
+    }
+    .chip.active { background: var(--sky); color: var(--navy); border-color: var(--sky); }
+    .rows { display: grid; gap: 14px; }
+    .row-card {
+      background: rgba(6,11,34,0.72); border: 1px solid rgba(208,230,253,0.2);
+      border-radius: 18px; padding: 18px 20px;
+      display: grid; grid-template-columns: 1.3fr 1fr 1.2fr; gap: 18px; align-items: start;
+    }
+    .row-order {
+      font-family: var(--font-display); font-weight: 900; color: var(--sky); font-size: 0.9rem;
+    }
+    .row-name { font-family: var(--font-display); font-size: 1.15rem; font-weight: 800; margin: 2px 0 4px; }
+    .row-meta { font-size: 0.84rem; color: var(--cream-dim); line-height: 1.45; }
+    .row-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .inline-edit { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .inline-edit input { margin-bottom: 6px; padding: 8px 10px; font-size: 0.84rem; }
+    .err { color: var(--danger); font-size: 0.86rem; margin-top: 8px; }
+    .hidden { display: none !important; }
+    .toast {
+      position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%);
+      background: var(--sky); color: var(--navy); font-weight: 800; font-size: 0.86rem;
+      padding: 10px 20px; border-radius: 999px; opacity: 0; pointer-events: none; transition: opacity 0.2s;
+    }
+    .toast.show { opacity: 1; }
+    @media (max-width: 980px) {
+      .kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .row-card { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div id="loginView" class="login-card">
+      <h1>Panel Beta Cerrada</h1>
+      <p>Acceso privado para revisar inscripciones, actualizar estados y copiar mensajes</p>
+      <form id="loginForm">
+        <label for="adminKey">Clave privada de administrador</label>
+        <input id="adminKey" type="password" required placeholder="Ingresa tu ADMIN_KEY" autocomplete="current-password" />
+        <label for="apiUrlInput">URL de Google Apps Script (/exec)</label>
+        <input id="apiUrlInput" type="url" placeholder="https://script.google.com/macros/s/.../exec" />
+        <button type="submit" class="btn btn-sky" style="width:100%; justify-content:center;">Entrar al panel</button>
+        <div id="loginErr" class="err"></div>
+      </form>
+    </div>
+
+    <div id="appView" class="hidden">
+      <header class="topbar">
+        <div class="brand">
+          <img src="web/assets/logo-wordmark.png" alt="Myo" />
+          <span>Admin Beta</span>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:10px;">
+          <button type="button" class="btn btn-ghost btn-sm" id="btnRefresh">Actualizar</button>
+          <a class="btn btn-ghost btn-sm" target="_blank" rel="noopener" href="https://docs.google.com/spreadsheets/d/1Ejkvn6HaQT2NgDTDihm6tY30n7d-iDTxE2Xb3i6PbIs/edit">Abrir Sheet</a>
+          <button type="button" class="btn btn-sky btn-sm" id="btnLogout">Salir</button>
+        </div>
+      </header>
+
+      <section class="kpis" id="kpiBar"></section>
+
+      <div class="controls">
+        <div class="filters" id="statusFilters"></div>
+        <input id="searchInput" type="search" placeholder="Buscar taller, IG o Gmail..." />
+      </div>
+
+      <section class="rows" id="rowsList"></section>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="web/app.js?v=20261230b"></script>
+  <script>
+    (function () {
+      const STATUSES = [
+        'En espera',
+        'Invitado (24h)',
+        'Activo (Día 1-14)',
+        'Completado · 1 año OK',
+        'No disponible · Pasó turno',
+      ];
+      let state = { key: '', apiUrl: '', rows: [], summary: null, filter: 'Todos', q: '' };
+
+      const $ = (id) => document.getElementById(id);
+      const toast = (msg) => {
+        const el = $('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toast._t);
+        toast._t = setTimeout(() => el.classList.remove('show'), 2400);
+      };
+
+      const defaultApi = (window.MYO_CONFIG && window.MYO_CONFIG.betaScriptUrl) || '';
+      $('apiUrlInput').value = sessionStorage.getItem('myo_beta_api') || defaultApi;
+
+      async function apiCall(payload) {
+        const res = await fetch(state.apiUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload),
+        });
+        return res.json();
+      }
+
+      function buildTemplates(r) {
+        const code = r.code || '[CÓDIGO]';
+        return {
+          invite: `¡Llegó tu turno en la Beta Cerrada de Myo! 🚀\n\nYa habilitamos tu acceso en Google Play para: ${r.email}\nTienes 24 horas para instalar la app y confirmar que entraste.\n\nEnlace de prueba: [ENLACE GOOGLE PLAY]`,
+          skipped: `Hola 👋 Como no recibimos confirmación dentro de las 24h de tu turno en la Beta Cerrada de Myo, cedimos el cupo al siguiente de la lista. Si se libera otro espacio te avisaremos.`,
+          enterprise: `¡Gracias por completar la Beta Cerrada de Myo! 🎉\n\nTu código por 1 año gratis de Myo Enterprise es:\n${code}\n\nActívalo en: Myo → Ajustes → Suscripción → Canjear código.`,
+        };
+      }
+
+      function render() {
+        const s = state.summary || { total: 0, active: 0, spotsLeft: 20, invited: 0, waiting: 0, completed: 0, skipped: 0 };
+        $('kpiBar').innerHTML = [
+          ['Activos / 20', `${s.active} / 20`],
+          ['Cupos libres', s.spotsLeft],
+          ['En espera', s.waiting],
+          ['Invitados 24h', s.invited],
+          ['Completados', s.completed],
+          ['Pasó turno', s.skipped],
+        ].map(([lbl, val]) => `<div class="kpi"><strong>${val}</strong><span>${lbl}</span></div>`).join('');
+
+        $('statusFilters').innerHTML = ['Todos', ...STATUSES].map((st) =>
+          `<button type="button" class="chip ${state.filter === st ? 'active' : ''}" data-st="${st}">${st}</button>`
+        ).join('');
+        $('statusFilters').querySelectorAll('button').forEach((b) => {
+          b.onclick = () => { state.filter = b.dataset.st; render(); };
+        });
+
+        const term = state.q.trim().toLowerCase();
+        const filtered = state.rows.filter((r) => {
+          const okSt = state.filter === 'Todos' || r.status === state.filter;
+          const okQ = !term || `${r.name} ${r.contact} ${r.email} ${r.technique}`.toLowerCase().includes(term);
+          return okSt && okQ;
+        });
+
+        if (!filtered.length) {
+          $('rowsList').innerHTML = '<div class="row-card"><div>No hay registros con este filtro</div></div>';
+          return;
+        }
+
+        $('rowsList').innerHTML = filtered.map((r) => `
+          <article class="row-card" data-row="${r.rowNumber}">
+            <div>
+              <div class="row-order">#${r.order} · ${r.channel || 'Web'} · ${r.timestamp}</div>
+              <div class="row-name">${r.name}</div>
+              <div class="row-meta">${r.contact}<br/>${r.email}<br/>Técnica: ${r.technique || '—'}</div>
+            </div>
+            <div>
+              <label>Estado</label>
+              <select class="js-status" data-row="${r.rowNumber}">
+                ${STATUSES.map((st) => `<option value="${st}" ${st === r.status ? 'selected' : ''}>${st}</option>`).join('')}
+              </select>
+              <div class="row-meta">Invitado: ${r.invitedAt || '—'} · Inicio 14d: ${r.startedAt || '—'}</div>
+              <div class="row-actions">
+                <button type="button" class="btn btn-ghost btn-sm js-copy" data-tpl="invite" data-row="${r.rowNumber}">Copiar 24h</button>
+                <button type="button" class="btn btn-ghost btn-sm js-copy" data-tpl="skipped" data-row="${r.rowNumber}">Cedido</button>
+                <button type="button" class="btn btn-sky btn-sm js-copy" data-tpl="enterprise" data-row="${r.rowNumber}">1 año</button>
+              </div>
+            </div>
+            <div>
+              <div class="inline-edit">
+                <div>
+                  <label>Código Enterprise</label>
+                  <input type="text" class="js-code" value="${(r.code || '').replace(/"/g, '&quot;')}" placeholder="MYO-ENT-..." />
+                </div>
+                <div>
+                  <label>Notas</label>
+                  <input type="text" class="js-notes" value="${(r.notes || '').replace(/"/g, '&quot;')}" placeholder="Feedback o detalle" />
+                </div>
+              </div>
+              <button type="button" class="btn btn-ghost btn-sm js-save" data-row="${r.rowNumber}">Guardar código / nota</button>
+            </div>
+          </article>
+        `).join('');
+
+        $('rowsList').querySelectorAll('.js-status').forEach((sel) => {
+          sel.onchange = async () => {
+            const rowNumber = Number(sel.dataset.row);
+            const r = state.rows.find((x) => x.rowNumber === rowNumber);
+            const data = await apiCall({
+              action: 'admin_update',
+              adminKey: state.key,
+              rowNumber,
+              status: sel.value,
+              code: r ? r.code : '',
+              notes: r ? r.notes : '',
+            });
+            if (!data.ok) return toast(data.error || 'Error al actualizar');
+            state.rows = data.rows;
+            state.summary = data.summary;
+            render();
+            toast(`Estado actualizado: ${sel.value}`);
+          };
+        });
+
+        $('rowsList').querySelectorAll('.js-save').forEach((btn) => {
+          btn.onclick = async () => {
+            const card = btn.closest('.row-card');
+            const rowNumber = Number(btn.dataset.row);
+            const status = card.querySelector('.js-status').value;
+            const code = card.querySelector('.js-code').value;
+            const notes = card.querySelector('.js-notes').value;
+            const data = await apiCall({
+              action: 'admin_update',
+              adminKey: state.key,
+              rowNumber,
+              status,
+              code,
+              notes,
+            });
+            if (!data.ok) return toast(data.error || 'Error al guardar');
+            state.rows = data.rows;
+            state.summary = data.summary;
+            render();
+            toast('Guardado en Google Sheet');
+          };
+        });
+
+        $('rowsList').querySelectorAll('.js-copy').forEach((btn) => {
+          btn.onclick = async () => {
+            const r = state.rows.find((x) => x.rowNumber === Number(btn.dataset.row));
+            if (!r) return;
+            const txt = buildTemplates(r)[btn.dataset.tpl];
+            try { await navigator.clipboard.writeText(txt); toast('Mensaje copiado'); }
+            catch { toast('No se pudo copiar automáticamente'); }
+          };
+        });
+      }
+
+      async function loadList() {
+        const data = await apiCall({ action: 'admin_list', adminKey: state.key });
+        if (!data.ok) throw new Error(data.error || 'No autorizado');
+        state.rows = data.rows;
+        state.summary = data.summary;
+        $('loginView').classList.add('hidden');
+        $('appView').classList.remove('hidden');
+        render();
+      }
+
+      $('loginForm').onsubmit = async (e) => {
+        e.preventDefault();
+        $('loginErr').textContent = '';
+        state.key = $('adminKey').value.trim();
+        state.apiUrl = $('apiUrlInput').value.trim();
+        if (!state.apiUrl) {
+          $('loginErr').textContent = 'Pega la URL de implementación de Google Apps Script (/exec)';
+          return;
+        }
+        try {
+          await loadList();
+          sessionStorage.setItem('myo_beta_key', state.key);
+          sessionStorage.setItem('myo_beta_api', state.apiUrl);
+        } catch (err) {
+          $('loginErr').textContent = err.message || 'Error al conectar';
+        }
+      };
+
+      $('btnRefresh').onclick = () => loadList().then(() => toast('Actualizado')).catch((e) => toast(e.message));
+      $('btnLogout').onclick = () => {
+        sessionStorage.removeItem('myo_beta_key');
+        state.key = '';
+        $('appView').classList.add('hidden');
+        $('loginView').classList.remove('hidden');
+      };
+      $('searchInput').oninput = (e) => { state.q = e.target.value; render(); };
+
+      const savedKey = sessionStorage.getItem('myo_beta_key');
+      const savedApi = sessionStorage.getItem('myo_beta_api') || defaultApi;
+      if (savedKey && savedApi) {
+        state.key = savedKey;
+        state.apiUrl = savedApi;
+        loadList().catch(() => sessionStorage.removeItem('myo_beta_key'));
+      }
+    })();
+  </script>
+</body>
+</html>

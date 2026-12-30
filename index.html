@@ -28,7 +28,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700&family=Outfit:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="web/styles.css?v=20261230a" />
+  <link rel="stylesheet" href="web/styles.css?v=20261230b" />
 </head>
 <body>
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
@@ -617,8 +617,43 @@
         <h2>Únete a la <span class="kinetic-highlight">Beta cerrada</span> y llévate 1 año gratis de Myo Enterprise</h2>
         <p>20 cupos Android en estricto orden de llegada. Si no estás disponible al abrirse tu turno, tu puesto pasa al siguiente de la lista</p>
 
+        <div class="beta-form-card">
+          <form id="betaForm" novalidate>
+            <input type="text" name="betaWebsite" class="beta-hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+            <div class="beta-form-grid">
+              <div class="beta-field">
+                <label for="betaName">Nombre y taller</label>
+                <input id="betaName" name="betaName" type="text" required placeholder="Ej: Carlos · Estampados Sur" />
+              </div>
+              <div class="beta-field">
+                <label for="betaContact">Instagram o WhatsApp</label>
+                <input id="betaContact" name="betaContact" type="text" required placeholder="@tutaller o +58 412..." />
+              </div>
+              <div class="beta-field">
+                <label for="betaEmail">Correo Gmail (Google Play)</label>
+                <input id="betaEmail" name="betaEmail" type="email" required placeholder="tucorreo@gmail.com" />
+              </div>
+              <div class="beta-field">
+                <label for="betaTechnique">Técnica principal</label>
+                <select id="betaTechnique" name="betaTechnique">
+                  <option value="DTF Textil">DTF Textil (58 cm)</option>
+                  <option value="DTF UV">DTF UV</option>
+                  <option value="Sublimación">Sublimación</option>
+                  <option value="Varias">Varias técnicas</option>
+                </select>
+              </div>
+            </div>
+            <label class="beta-check">
+              <input id="betaRules" name="betaRules" type="checkbox" required />
+              <span>Acepto que los 20 cupos se asignan por orden de llegada y, si no activo mi acceso en 24h al llegar mi turno, mi puesto pasa al siguiente de la lista</span>
+            </label>
+            <button type="submit" id="betaSubmitBtn" class="btn btn-sky" style="width:100%;">Anotarme en la Beta cerrada</button>
+            <div id="betaFeedback" class="beta-feedback" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+
         <div class="endcard-actions">
-          <a class="btn btn-sky" data-mailto="beta" href="#">Solicitar acceso por correo</a>
+          <a class="btn btn-ghost" data-mailto="beta" href="#">Solicitar por correo</a>
           <a class="btn btn-ghost" data-instagram-link href="https://www.instagram.com/myoappve/" target="_blank" rel="noopener">Escribir por @myoappve</a>
           <button type="button" class="btn btn-ghost" data-copy-email>Copiar correo</button>
         </div>
@@ -661,6 +696,6 @@
   <button type="button" class="back-to-top" id="backToTop" aria-label="Volver arriba">↑</button>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="web/app.js?v=20261230a"></script>
+  <script src="web/app.js?v=20261230b"></script>
 </body>
 </html>

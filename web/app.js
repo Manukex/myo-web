@@ -5,7 +5,10 @@
 const MYO_CONFIG = {
   contactEmail: 'myoappve@gmail.com',
   instagramUrl: 'https://www.instagram.com/myoappve/',
+  // Pega aquí la URL /exec de Google Apps Script para conectar el formulario directo al Google Sheet
+  betaScriptUrl: '',
 };
+window.MYO_CONFIG = MYO_CONFIG;
 
 function buildMailto(subject, body) {
   return `mailto:${MYO_CONFIG.contactEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
@@ -219,6 +222,71 @@ function initRevealAndCounters() {
   document.querySelectorAll('[data-count]').forEach((c) => cio.observe(c));
 }
 
+function initBetaForm() {
+  const form = document.getElementById('betaForm');
+  const feedback = document.getElementById('betaFeedback');
+  const submitBtn = document.getElementById('betaSubmitBtn');
+  if (!form || !feedback || !submitBtn) return;
+
+  const setFeedback = (msg, kind) => {
+    feedback.textContent = msg;
+    feedback.className = `beta-feedback show ${kind || ''}`;
+  };
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const name = form.betaName.value.trim();
+    const contact = form.betaContact.value.trim();
+    const email = form.betaEmail.value.trim().toLowerCase();
+    const technique = form.betaTechnique.value;
+    const acceptedRules = form.betaRules.checked;
+    const website = form.betaWebsite ? form.betaWebsite.value : '';
+
+    if (!name || !contact || !email || !acceptedRules) {
+      setFeedback('Completa todos los campos y acepta las reglas de la Beta cerrada', 'error');
+      return;
+    }
+    if (!email.endsWith('@gmail.com')) {
+      setFeedback('Google Play exige un correo @gmail.com para enviarte la invitación de prueba cerrada', 'error');
+      return;
+    }
+
+    if (!MYO_CONFIG.betaScriptUrl) {
+      const body = `Hola equipo de Myo,\n\nQuiero anotarme en la lista de la Beta cerrada en Android (por orden de llegada).\n\nNombre / Taller: ${name}\nInstagram o WhatsApp: ${contact}\nCorreo Gmail Google Play: ${email}\nTécnica principal: ${technique}\nAcepto las reglas de 20 cupos y turno de 24h: Sí\n`;
+      window.location.href = buildMailto('Acceso Beta Cerrada — 1 año gratis de Myo Enterprise', body);
+      setFeedback('Abriendo tu correo con los datos listos (conecta Apps Script para guardar directo al Sheet)', 'ok');
+      showToast('Correo preparado para enviar');
+      return;
+    }
+
+    submitBtn.disabled = true;
+    const prevText = submitBtn.textContent;
+    submitBtn.textContent = 'Enviando...';
+    try {
+      const res = await fetch(MYO_CONFIG.betaScriptUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action: 'register', name, contact, email, technique, acceptedRules, website }),
+      });
+      const data = await res.json();
+      if (!data.ok) {
+        setFeedback(data.error || 'No se pudo completar el registro', 'error');
+      } else if (data.duplicate) {
+        setFeedback(`Ese Gmail ya está en la lista en el puesto #${data.order} (${data.status})`, 'ok');
+      } else {
+        form.reset();
+        setFeedback(`¡Listo! Quedaste anotado en el puesto #${data.order}. Te avisaremos cuando llegue tu turno`, 'ok');
+        showToast(`Registrado en el puesto #${data.order}`);
+      }
+    } catch {
+      setFeedback('Hubo un problema de conexión. Intenta de nuevo o escríbenos a myoappve@gmail.com', 'error');
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = prevText;
+    }
+  });
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   hydrateContacts();
   initScrollChrome();
@@ -228,4 +296,5 @@ document.addEventListener('DOMContentLoaded', () => {
   initPricing();
   initFaq();
   initRevealAndCounters();
+  initBetaForm();
 });
