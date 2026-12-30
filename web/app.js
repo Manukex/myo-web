@@ -5,8 +5,8 @@
 const MYO_CONFIG = {
   contactEmail: 'myoappve@gmail.com',
   instagramUrl: 'https://www.instagram.com/myoappve/',
-  // Pega aquí la URL /exec de Google Apps Script para conectar el formulario directo al Google Sheet
-  betaScriptUrl: '',
+  // URL /exec de Google Apps Script conectada al Sheet de myoappve@gmail.com
+  betaScriptUrl: 'https://script.google.com/macros/s/AKfycbyEg1KcrTxngamPYdX1xj_EVRsMd15ZCa17s_evEzDSPliYptCVj1R3l8Cfc_c0XX72dA/exec',
 };
 window.MYO_CONFIG = MYO_CONFIG;
 
